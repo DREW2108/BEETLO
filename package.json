@@ -1,0 +1,17 @@
+{
+  "name": "beetlo",
+  "version": "1.1.0",
+  "description": "BEETLO - Aplicacion movil de entrenamiento y evolucion personal",
+  "private": true,
+  "scripts": {
+    "build:web": "node scripts/build-web.mjs",
+    "cap:sync": "npm run build:web && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0"
+  }
+}

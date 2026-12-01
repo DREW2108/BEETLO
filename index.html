@@ -3,11 +3,19 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#080808">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="BEETLO">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
     <meta name="description" content="BEETLO - Tu entrenamiento, tu evolución.">
     <title>BEETLO | Build Your Strength</title>
 
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <link rel="stylesheet" href="css/styles.css">
 </head>
 
@@ -83,12 +91,17 @@
                 </div>
 
                 <div class="topbar-actions">
-                    <button class="theme-button" id="theme-toggle">
+                    <button class="install-button" id="install-app-btn" type="button" hidden aria-label="Instalar aplicación">
+                        <span>↓</span>
+                        <span>Instalar app</span>
+                    </button>
+
+                    <button class="theme-button" id="theme-toggle" type="button" aria-label="Personalizar tema">
                         <span>◉</span>
                         <span>Personalizar tema</span>
                     </button>
 
-                    <button class="profile-button" data-page="profile">
+                    <button class="profile-button" data-page="profile" type="button" aria-label="Mi perfil">
                         <span id="topbar-avatar">B</span>
                     </button>
                 </div>
@@ -207,76 +220,114 @@
                     <div class="mascot-hero">
                         <div class="mascot-glow"></div>
 
-                        <svg class="beetle-illustration" viewBox="0 0 300 260" xmlns="http://www.w3.org/2000/svg"
-                            role="img" aria-label="Escarabajo rinoceronte ilustrado">
+                        <svg class="beetle-illustration" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg"
+                            role="img" aria-label="Escarabajo rinoceronte">
 
                             <defs>
-                                <linearGradient id="shell" x1="0" y1="0" x2="1" y2="1">
-                                    <stop offset="0%" stop-color="#FFF0A6" />
-                                    <stop offset="35%" stop-color="#D4AF37" />
-                                    <stop offset="75%" stop-color="#926A16" />
-                                    <stop offset="100%" stop-color="#F5D77A" />
+                                <linearGradient id="heroElytra" x1="0.15" y1="0" x2="0.85" y2="1">
+                                    <stop offset="0%" stop-color="var(--accent-light)" />
+                                    <stop offset="35%" stop-color="var(--accent)" />
+                                    <stop offset="80%" stop-color="#3A2D12" />
+                                    <stop offset="100%" stop-color="#17140D" />
                                 </linearGradient>
 
-                                <linearGradient id="darkShell" x1="0" y1="0" x2="1" y2="1">
-                                    <stop offset="0%" stop-color="#D6B45D" />
-                                    <stop offset="100%" stop-color="#49320C" />
+                                <linearGradient id="heroThorax" x1="0.2" y1="0" x2="0.8" y2="1">
+                                    <stop offset="0%" stop-color="#2E2A22" />
+                                    <stop offset="55%" stop-color="#171614" />
+                                    <stop offset="100%" stop-color="#0B0B0B" />
+                                </linearGradient>
+
+                                <linearGradient id="heroHorn" x1="0.3" y1="0" x2="0.7" y2="1">
+                                    <stop offset="0%" stop-color="var(--accent-light)" />
+                                    <stop offset="50%" stop-color="var(--accent)" />
+                                    <stop offset="100%" stop-color="#221D13" />
                                 </linearGradient>
                             </defs>
 
-                            <!-- ANTENNAS -->
-                            <path d="M112 73 Q78 18 54 48" stroke="url(#shell)" stroke-width="7" fill="none"
-                                stroke-linecap="round" />
+                            <!-- Ground Shadow -->
+                            <ellipse cx="150" cy="178" rx="68" ry="92" fill="#000000" opacity="0.45" />
 
-                            <path d="M188 73 Q222 18 246 48" stroke="url(#shell)" stroke-width="7" fill="none"
-                                stroke-linecap="round" />
+                            <!-- Six Segmented Legs -->
+                            <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                <!-- Forelegs with tibial digging spurs -->
+                                <path d="M114 118 L84 100 L66 64 L74 44" stroke="#1E1C18" stroke-width="11" />
+                                <path d="M114 118 L84 100 L66 64 L74 44" stroke="var(--accent)" stroke-width="3"
+                                    stroke-opacity="0.78" />
+                                <path d="M76 83 L62 84 M71 73 L58 72 M68 63 L57 60" stroke="var(--accent)"
+                                    stroke-width="2.6" />
 
-                            <!-- LEGS -->
-                            <g stroke="url(#darkShell)" stroke-width="12" fill="none" stroke-linecap="round">
+                                <path d="M186 118 L216 100 L234 64 L226 44" stroke="#1E1C18" stroke-width="11" />
+                                <path d="M186 118 L216 100 L234 64 L226 44" stroke="var(--accent)" stroke-width="3"
+                                    stroke-opacity="0.78" />
+                                <path d="M224 83 L238 84 M229 73 L242 72 M232 63 L243 60" stroke="var(--accent)"
+                                    stroke-width="2.6" />
 
-                                <path d="M91 132 L50 155 L27 184" />
-                                <path d="M87 164 L48 194 L35 224" />
+                                <!-- Midlegs -->
+                                <path d="M104 152 L64 150 L48 184 L40 206" stroke="#1A1815" stroke-width="10" />
+                                <path d="M104 152 L64 150 L48 184 L40 206" stroke="var(--accent)" stroke-width="2.5"
+                                    stroke-opacity="0.65" />
 
-                                <path d="M209 132 L250 155 L273 184" />
-                                <path d="M213 164 L252 194 L265 224" />
+                                <path d="M196 152 L236 150 L252 184 L260 206" stroke="#1A1815" stroke-width="10" />
+                                <path d="M196 152 L236 150 L252 184 L260 206" stroke="var(--accent)" stroke-width="2.5"
+                                    stroke-opacity="0.65" />
+
+                                <!-- Hindlegs -->
+                                <path d="M108 192 L68 214 L58 252 L68 274" stroke="#1A1815" stroke-width="10.5" />
+                                <path d="M108 192 L68 214 L58 252 L68 274" stroke="var(--accent)" stroke-width="2.5"
+                                    stroke-opacity="0.65" />
+
+                                <path d="M192 192 L232 214 L242 252 L232 274" stroke="#1A1815" stroke-width="10.5" />
+                                <path d="M192 192 L232 214 L242 252 L232 274" stroke="var(--accent)" stroke-width="2.5"
+                                    stroke-opacity="0.65" />
                             </g>
 
-                            <!-- BODY -->
-                            <ellipse cx="150" cy="153" rx="83" ry="91" fill="url(#darkShell)" stroke="#F5D77A"
-                                stroke-width="3" />
+                            <!-- Lamellate Antennae -->
+                            <path d="M134 86 Q118 78 112 67 M112 67 L105 63 M112 67 L108 72" stroke="var(--accent)"
+                                stroke-width="2.5" fill="none" stroke-linecap="round" />
+                            <path d="M166 86 Q182 78 188 67 M188 67 L195 63 M188 67 L192 72" stroke="var(--accent)"
+                                stroke-width="2.5" fill="none" stroke-linecap="round" />
 
-                            <!-- SHELL -->
-                            <path d="M150 69
-                                     C85 69 67 116 73 172
-                                     C79 224 117 245 150 245
-                                     C183 245 221 224 227 172
-                                     C233 116 215 69 150 69Z" fill="url(#shell)" stroke="#F5D77A" stroke-width="3" />
+                            <!-- Faceless Chitinous Head Plate -->
+                            <path d="M133 96 L128 79 Q150 67 172 79 L167 96 Z" fill="url(#heroThorax)"
+                                stroke="var(--accent)" stroke-width="2.2" stroke-opacity="0.82" />
 
-                            <path d="M150 74 L150 239" stroke="#765413" stroke-width="2" opacity=".65" />
+                            <!-- Pronotum (Armored Thoracic Shield) -->
+                            <path d="M150 88 C114 88 94 106 96 135 C100 145 123 150 150 150 C177 150 200 145 204 135 C206 106 186 88 150 88 Z"
+                                fill="url(#heroThorax)" stroke="var(--accent)" stroke-width="2.5" />
 
-                            <path d="M95 110 Q112 88 133 90" stroke="#FFF0A6" stroke-width="5" fill="none"
-                                stroke-linecap="round" opacity=".6" />
-
-                            <!-- HEAD -->
-                            <ellipse cx="150" cy="82" rx="44" ry="36" fill="url(#darkShell)" stroke="#F5D77A"
-                                stroke-width="3" />
-
-                            <!-- HORN -->
-                            <path d="M150 74
-                                     C134 53 133 28 147 9
-                                     C147 31 167 37 162 62
-                                     L159 78Z" fill="url(#shell)" stroke="#F5D77A" stroke-width="3" />
-
-                            <!-- EYES -->
-                            <ellipse cx="133" cy="85" rx="7" ry="9" fill="#080808" />
-                            <ellipse cx="167" cy="85" rx="7" ry="9" fill="#080808" />
-
-                            <circle cx="135" cy="82" r="2.5" fill="#FFF0A6" />
-                            <circle cx="169" cy="82" r="2.5" fill="#FFF0A6" />
-
-                            <!-- SMILE -->
-                            <path d="M141 101 Q150 109 159 101" stroke="#080808" stroke-width="3" fill="none"
+                            <!-- Pronotal Structural Seam & Sheen -->
+                            <path d="M150 96 L150 144" stroke="var(--accent)" stroke-width="1.4" stroke-opacity="0.28"
                                 stroke-linecap="round" />
+                            <path d="M108 114 Q120 100 135 98" stroke="var(--accent-light)" stroke-width="2.5"
+                                fill="none" stroke-linecap="round" opacity="0.4" />
+
+                            <!-- Rhinoceros Cephalic Horn -->
+                            <path d="M141 88 C139 63 142 38 152 14 C155 14 156 16 155 21 C154 42 159 64 159 88 Q150 93 141 88 Z"
+                                fill="url(#heroHorn)" stroke="var(--accent-light)" stroke-width="1.8"
+                                stroke-linejoin="round" />
+                            <path d="M149 85 C148 63 149 42 153 20" stroke="var(--accent-light)" stroke-width="1.6"
+                                fill="none" opacity="0.7" stroke-linecap="round" />
+
+                            <!-- Elytra (Armored Wing Covers) -->
+                            <path d="M97 144 C88 180 94 228 122 258 C134 270 144 274 150 274 C156 274 166 270 178 258 C206 228 212 180 203 144 C185 151 167 154 150 154 C133 154 115 151 97 144 Z"
+                                fill="url(#heroElytra)" stroke="var(--accent-light)" stroke-width="2.5" />
+
+                            <!-- Scutellum -->
+                            <path d="M139 149 L161 149 L150 164 Z" fill="#14120E" stroke="var(--accent-light)"
+                                stroke-width="1.8" stroke-linejoin="round" />
+
+                            <!-- Elytra Central Suture & Striations -->
+                            <path d="M150 164 L150 273" stroke="#0D0B08" stroke-width="3" stroke-linecap="round" />
+                            <path d="M123 160 C117 192 121 230 137 258" stroke="#14110C" stroke-width="2" fill="none"
+                                opacity="0.55" stroke-linecap="round" />
+                            <path d="M177 160 C183 192 179 230 163 258" stroke="#14110C" stroke-width="2" fill="none"
+                                opacity="0.55" stroke-linecap="round" />
+
+                            <!-- Metallic Carapace Sheen -->
+                            <path d="M111 163 C106 188 108 214 117 234" stroke="var(--accent-light)" stroke-width="4"
+                                fill="none" stroke-linecap="round" opacity="0.5" />
+                            <path d="M189 166 C193 186 192 206 186 224" stroke="var(--accent-light)" stroke-width="2.2"
+                                fill="none" stroke-linecap="round" opacity="0.22" />
 
                         </svg>
 
@@ -401,19 +452,19 @@
 
                             <div class="form-group">
                                 <label for="exercise-sets">Series</label>
-                                <input type="number" id="exercise-sets" min="1" max="100" value="3" required>
+                                <input type="number" inputmode="numeric" id="exercise-sets" min="1" max="100" value="3" required>
                             </div>
 
                             <div class="form-group">
                                 <label for="exercise-reps">Repeticiones por serie</label>
-                                <input type="number" id="exercise-reps" min="0" max="10000" value="10" required>
+                                <input type="number" inputmode="numeric" id="exercise-reps" min="0" max="10000" value="10" required>
                             </div>
 
                         </div>
 
                         <div class="form-group">
                             <label for="exercise-duration">Duración en minutos (opcional)</label>
-                            <input type="number" id="exercise-duration" min="0" max="1440" placeholder="Ej. 5">
+                            <input type="number" inputmode="numeric" id="exercise-duration" min="0" max="1440" placeholder="Ej. 5">
                         </div>
 
                         <div class="form-group">
@@ -520,24 +571,97 @@
                 <div class="content-card mascot-profile">
 
                     <div class="mascot-large">
-                        <svg viewBox="0 0 300 260" class="beetle-illustration">
-                            <ellipse cx="150" cy="153" rx="83" ry="91" fill="#926A16" />
-                            <path
-                                d="M150 69 C85 69 67 116 73 172 C79 224 117 245 150 245 C183 245 221 224 227 172 C233 116 215 69 150 69Z"
-                                fill="var(--accent)" stroke="#F5D77A" stroke-width="3" />
-                            <path d="M150 74 L150 239" stroke="#765413" stroke-width="2" />
-                            <ellipse cx="150" cy="82" rx="44" ry="36" fill="#926A16" />
-                            <path d="M150 74 C134 53 133 28 147 9 C147 31 167 37 162 62 L159 78Z" fill="var(--accent)"
-                                stroke="#F5D77A" stroke-width="3" />
-                            <ellipse cx="133" cy="85" rx="7" ry="9" fill="#080808" />
-                            <ellipse cx="167" cy="85" rx="7" ry="9" fill="#080808" />
-                            <path d="M141 101 Q150 109 159 101" stroke="#080808" stroke-width="3" fill="none" />
-                            <g stroke="#926A16" stroke-width="12" fill="none" stroke-linecap="round">
-                                <path d="M91 132 L50 155 L27 184" />
-                                <path d="M87 164 L48 194 L35 224" />
-                                <path d="M209 132 L250 155 L273 184" />
-                                <path d="M213 164 L252 194 L265 224" />
+                        <svg viewBox="0 0 300 300" class="beetle-illustration" xmlns="http://www.w3.org/2000/svg"
+                            role="img" aria-label="Escarabajo rinoceronte">
+                            <defs>
+                                <linearGradient id="mascotElytra" x1="0.15" y1="0" x2="0.85" y2="1">
+                                    <stop offset="0%" stop-color="var(--accent-light)" />
+                                    <stop offset="35%" stop-color="var(--accent)" />
+                                    <stop offset="80%" stop-color="#3A2D12" />
+                                    <stop offset="100%" stop-color="#17140D" />
+                                </linearGradient>
+                                <linearGradient id="mascotThorax" x1="0.2" y1="0" x2="0.8" y2="1">
+                                    <stop offset="0%" stop-color="#2E2A22" />
+                                    <stop offset="55%" stop-color="#171614" />
+                                    <stop offset="100%" stop-color="#0B0B0B" />
+                                </linearGradient>
+                                <linearGradient id="mascotHorn" x1="0.3" y1="0" x2="0.7" y2="1">
+                                    <stop offset="0%" stop-color="var(--accent-light)" />
+                                    <stop offset="50%" stop-color="var(--accent)" />
+                                    <stop offset="100%" stop-color="#221D13" />
+                                </linearGradient>
+                            </defs>
+
+                            <ellipse cx="150" cy="178" rx="68" ry="92" fill="#000000" opacity="0.45" />
+
+                            <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M114 118 L84 100 L66 64 L74 44" stroke="#1E1C18" stroke-width="11" />
+                                <path d="M114 118 L84 100 L66 64 L74 44" stroke="var(--accent)" stroke-width="3"
+                                    stroke-opacity="0.78" />
+                                <path d="M76 83 L62 84 M71 73 L58 72 M68 63 L57 60" stroke="var(--accent)"
+                                    stroke-width="2.6" />
+
+                                <path d="M186 118 L216 100 L234 64 L226 44" stroke="#1E1C18" stroke-width="11" />
+                                <path d="M186 118 L216 100 L234 64 L226 44" stroke="var(--accent)" stroke-width="3"
+                                    stroke-opacity="0.78" />
+                                <path d="M224 83 L238 84 M229 73 L242 72 M232 63 L243 60" stroke="var(--accent)"
+                                    stroke-width="2.6" />
+
+                                <path d="M104 152 L64 150 L48 184 L40 206" stroke="#1A1815" stroke-width="10" />
+                                <path d="M104 152 L64 150 L48 184 L40 206" stroke="var(--accent)" stroke-width="2.5"
+                                    stroke-opacity="0.65" />
+
+                                <path d="M196 152 L236 150 L252 184 L260 206" stroke="#1A1815" stroke-width="10" />
+                                <path d="M196 152 L236 150 L252 184 L260 206" stroke="var(--accent)" stroke-width="2.5"
+                                    stroke-opacity="0.65" />
+
+                                <path d="M108 192 L68 214 L58 252 L68 274" stroke="#1A1815" stroke-width="10.5" />
+                                <path d="M108 192 L68 214 L58 252 L68 274" stroke="var(--accent)" stroke-width="2.5"
+                                    stroke-opacity="0.65" />
+
+                                <path d="M192 192 L232 214 L242 252 L232 274" stroke="#1A1815" stroke-width="10.5" />
+                                <path d="M192 192 L232 214 L242 252 L232 274" stroke="var(--accent)" stroke-width="2.5"
+                                    stroke-opacity="0.65" />
                             </g>
+
+                            <path d="M134 86 Q118 78 112 67 M112 67 L105 63 M112 67 L108 72" stroke="var(--accent)"
+                                stroke-width="2.5" fill="none" stroke-linecap="round" />
+                            <path d="M166 86 Q182 78 188 67 M188 67 L195 63 M188 67 L192 72" stroke="var(--accent)"
+                                stroke-width="2.5" fill="none" stroke-linecap="round" />
+
+                            <path d="M133 96 L128 79 Q150 67 172 79 L167 96 Z" fill="url(#mascotThorax)"
+                                stroke="var(--accent)" stroke-width="2.2" stroke-opacity="0.82" />
+
+                            <path d="M150 88 C114 88 94 106 96 135 C100 145 123 150 150 150 C177 150 200 145 204 135 C206 106 186 88 150 88 Z"
+                                fill="url(#mascotThorax)" stroke="var(--accent)" stroke-width="2.5" />
+
+                            <path d="M150 96 L150 144" stroke="var(--accent)" stroke-width="1.4" stroke-opacity="0.28"
+                                stroke-linecap="round" />
+                            <path d="M108 114 Q120 100 135 98" stroke="var(--accent-light)" stroke-width="2.5"
+                                fill="none" stroke-linecap="round" opacity="0.4" />
+
+                            <path d="M141 88 C139 63 142 38 152 14 C155 14 156 16 155 21 C154 42 159 64 159 88 Q150 93 141 88 Z"
+                                fill="url(#mascotHorn)" stroke="var(--accent-light)" stroke-width="1.8"
+                                stroke-linejoin="round" />
+                            <path d="M149 85 C148 63 149 42 153 20" stroke="var(--accent-light)" stroke-width="1.6"
+                                fill="none" opacity="0.7" stroke-linecap="round" />
+
+                            <path d="M97 144 C88 180 94 228 122 258 C134 270 144 274 150 274 C156 274 166 270 178 258 C206 228 212 180 203 144 C185 151 167 154 150 154 C133 154 115 151 97 144 Z"
+                                fill="url(#mascotElytra)" stroke="var(--accent-light)" stroke-width="2.5" />
+
+                            <path d="M139 149 L161 149 L150 164 Z" fill="#14120E" stroke="var(--accent-light)"
+                                stroke-width="1.8" stroke-linejoin="round" />
+
+                            <path d="M150 164 L150 273" stroke="#0D0B08" stroke-width="3" stroke-linecap="round" />
+                            <path d="M123 160 C117 192 121 230 137 258" stroke="#14110C" stroke-width="2" fill="none"
+                                opacity="0.55" stroke-linecap="round" />
+                            <path d="M177 160 C183 192 179 230 163 258" stroke="#14110C" stroke-width="2" fill="none"
+                                opacity="0.55" stroke-linecap="round" />
+
+                            <path d="M111 163 C106 188 108 214 117 234" stroke="var(--accent-light)" stroke-width="4"
+                                fill="none" stroke-linecap="round" opacity="0.5" />
+                            <path d="M189 166 C193 186 192 206 186 224" stroke="var(--accent-light)" stroke-width="2.2"
+                                fill="none" stroke-linecap="round" opacity="0.22" />
                         </svg>
                     </div>
 
@@ -589,18 +713,18 @@
                         <div class="form-row">
                             <div class="form-group">
                                 <label for="profile-weight">Peso (kg)</label>
-                                <input type="number" id="profile-weight" min="20" max="500" step="0.1" required>
+                                <input type="number" inputmode="decimal" id="profile-weight" min="20" max="500" step="0.1" required>
                             </div>
 
                             <div class="form-group">
                                 <label for="profile-height">Altura (cm)</label>
-                                <input type="number" id="profile-height" min="80" max="250" required>
+                                <input type="number" inputmode="numeric" id="profile-height" min="80" max="250" required>
                             </div>
                         </div>
 
                         <div class="form-group">
                             <label for="profile-age">Edad</label>
-                            <input type="number" id="profile-age" min="13" max="100" required>
+                            <input type="number" inputmode="numeric" id="profile-age" min="13" max="100" required>
                         </div>
 
                         <div class="form-group">
@@ -630,6 +754,25 @@
 
                     </form>
 
+                </div>
+
+                <div class="content-card app-install-card" id="profile-app-card">
+                    <span class="eyebrow">APLICACIÓN MÓVIL</span>
+                    <h2>BEETLO en tu teléfono</h2>
+                    <p id="app-install-status">Instala BEETLO en tu pantalla de inicio o descarga la app para Android y úsala sin conexión.</p>
+
+                    <div class="app-install-actions">
+                        <button type="button" class="primary-button full-button" id="profile-install-btn">
+                            Instalar en este teléfono
+                            <span>↓</span>
+                        </button>
+
+                        <a class="secondary-button full-button" id="download-apk-link"
+                            href="https://github.com/DREW2108/BEETLO/releases/latest" target="_blank" rel="noopener noreferrer">
+                            Descargar APK Android (GitHub)
+                            <span>↗</span>
+                        </a>
+                    </div>
                 </div>
 
             </section>
@@ -697,20 +840,20 @@
 
                     <div class="form-group">
                         <label for="onboarding-weight">Peso (kg)</label>
-                        <input type="number" id="onboarding-weight" min="20" max="500" step="0.1" placeholder="70"
+                        <input type="number" inputmode="decimal" id="onboarding-weight" min="20" max="500" step="0.1" placeholder="70"
                             required>
                     </div>
 
                     <div class="form-group">
                         <label for="onboarding-height">Altura (cm)</label>
-                        <input type="number" id="onboarding-height" min="80" max="250" placeholder="175" required>
+                        <input type="number" inputmode="numeric" id="onboarding-height" min="80" max="250" placeholder="175" required>
                     </div>
 
                 </div>
 
                 <div class="form-group">
                     <label for="onboarding-age">Edad</label>
-                    <input type="number" id="onboarding-age" min="13" max="100" placeholder="20" required>
+                    <input type="number" inputmode="numeric" id="onboarding-age" min="13" max="100" placeholder="20" required>
                 </div>
 
                 <div class="form-group">
@@ -748,6 +891,42 @@
 
         </div>
 
+    </div>
+
+    <!-- INSTALL MODAL -->
+    <div class="install-modal-overlay" id="install-modal" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
+        <div class="install-modal">
+            <div class="panel-heading">
+                <div>
+                    <span class="eyebrow">APP MÓVIL</span>
+                    <h3 id="install-modal-title">Instalar BEETLO</h3>
+                </div>
+                <button type="button" id="close-install-modal" aria-label="Cerrar">✕</button>
+            </div>
+
+            <div class="install-steps" id="install-modal-body">
+                <div class="install-step">
+                    <strong>Android (Chrome / Edge)</strong>
+                    <p>Abre el menú <strong>⋮</strong> del navegador y toca <strong>"Instalar aplicación"</strong> o <strong>"Agregar a la pantalla principal"</strong>.</p>
+                </div>
+
+                <div class="install-step">
+                    <strong>iPhone / iPad (Safari)</strong>
+                    <p>Toca el botón <strong>Compartir</strong> en la barra inferior y elige <strong>"Agregar a inicio"</strong>.</p>
+                </div>
+
+                <div class="install-step">
+                    <strong>Android APK directo</strong>
+                    <p>También puedes descargar el archivo <code>.apk</code> compilado desde los lanzamientos de GitHub.</p>
+                </div>
+            </div>
+
+            <a class="secondary-button full-button"
+                href="https://github.com/DREW2108/BEETLO/releases/latest" target="_blank" rel="noopener noreferrer">
+                Ir a descargas Android (.apk)
+                <span>↗</span>
+            </a>
+        </div>
     </div>
 
     <!-- TOAST -->

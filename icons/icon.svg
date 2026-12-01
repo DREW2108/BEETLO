@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="BEETLO Icono">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#2B230B"/>
+      <stop offset="65%" stop-color="#111111"/>
+      <stop offset="100%" stop-color="#080808"/>
+    </radialGradient>
+    <linearGradient id="elytraGold" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#F5D77A"/>
+      <stop offset="30%" stop-color="#D4AF37"/>
+      <stop offset="75%" stop-color="#7A5A12"/>
+      <stop offset="100%" stop-color="#3F2D07"/>
+    </linearGradient>
+    <linearGradient id="thoraxDark" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#3B3118"/>
+      <stop offset="50%" stop-color="#1A1710"/>
+      <stop offset="100%" stop-color="#0D0D0D"/>
+    </linearGradient>
+    <linearGradient id="hornGold" x1="0.3" y1="0" x2="0.7" y2="1">
+      <stop offset="0%" stop-color="#FFF0A6"/>
+      <stop offset="45%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#5C420C"/>
+    </linearGradient>
+  </defs>
+
+  <!-- App Background -->
+  <rect width="512" height="512" rx="112" fill="url(#bgGlow)"/>
+  <rect x="14" y="14" width="484" height="484" rx="102" fill="none" stroke="#D4AF37" stroke-opacity="0.22" stroke-width="3"/>
+
+  <!-- Beetle Centered -->
+  <g transform="translate(56, 56) scale(1.3333)">
+    <!-- Shadow -->
+    <ellipse cx="150" cy="178" rx="68" ry="92" fill="#000000" opacity="0.48"/>
+
+    <!-- Six Segmented Legs -->
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Forelegs with backward-swept tibial digging teeth -->
+      <path d="M114 118 L84 100 L66 64 L74 44" stroke="#2B2414" stroke-width="11"/>
+      <path d="M114 118 L84 100 L66 64 L74 44" stroke="#D4AF37" stroke-width="3.2" stroke-opacity="0.78"/>
+      <path d="M76 83 L62 84 M71 73 L58 72 M68 63 L57 60" stroke="#D4AF37" stroke-width="2.8"/>
+
+      <path d="M186 118 L216 100 L234 64 L226 44" stroke="#2B2414" stroke-width="11"/>
+      <path d="M186 118 L216 100 L234 64 L226 44" stroke="#D4AF37" stroke-width="3.2" stroke-opacity="0.78"/>
+      <path d="M224 83 L238 84 M229 73 L242 72 M232 63 L243 60" stroke="#D4AF37" stroke-width="2.8"/>
+
+      <!-- Midlegs -->
+      <path d="M104 152 L64 150 L48 184 L40 206" stroke="#221D11" stroke-width="10"/>
+      <path d="M104 152 L64 150 L48 184 L40 206" stroke="#D4AF37" stroke-width="2.6" stroke-opacity="0.65"/>
+
+      <path d="M196 152 L236 150 L252 184 L260 206" stroke="#221D11" stroke-width="10"/>
+      <path d="M196 152 L236 150 L252 184 L260 206" stroke="#D4AF37" stroke-width="2.6" stroke-opacity="0.65"/>
+
+      <!-- Hindlegs -->
+      <path d="M108 192 L68 214 L58 252 L68 274" stroke="#221D11" stroke-width="10.5"/>
+      <path d="M108 192 L68 214 L58 252 L68 274" stroke="#D4AF37" stroke-width="2.6" stroke-opacity="0.65"/>
+
+      <path d="M192 192 L232 214 L242 252 L232 274" stroke="#221D11" stroke-width="10.5"/>
+      <path d="M192 192 L232 214 L242 252 L232 274" stroke="#D4AF37" stroke-width="2.6" stroke-opacity="0.65"/>
+    </g>
+
+    <!-- Lamellate Antennae -->
+    <path d="M134 86 Q118 78 112 67 M112 67 L105 63 M112 67 L108 72" stroke="#D4AF37" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <path d="M166 86 Q182 78 188 67 M188 67 L195 63 M188 67 L192 72" stroke="#D4AF37" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+
+    <!-- Faceless Chitinous Head Plate (no eyes, no mouth) -->
+    <path d="M133 96 L128 79 Q150 67 172 79 L167 96 Z" fill="url(#thoraxDark)" stroke="#D4AF37" stroke-width="2.2" stroke-opacity="0.82"/>
+
+    <!-- Pronotum (Broad Armored Thoracic Shield) -->
+    <path d="M150 88 C114 88 94 106 96 135 C100 145 123 150 150 150 C177 150 200 145 204 135 C206 106 186 88 150 88 Z"
+          fill="url(#thoraxDark)" stroke="#D4AF37" stroke-width="2.6"/>
+
+    <!-- Pronotal Structural Seam & Specular Highlight -->
+    <path d="M150 96 L150 144" stroke="#D4AF37" stroke-width="1.4" stroke-opacity="0.28" stroke-linecap="round"/>
+    <path d="M108 114 Q120 100 135 98" stroke="#FFF0A6" stroke-width="2.6" fill="none" stroke-linecap="round" opacity="0.4"/>
+
+    <!-- Rhinoceros Cephalic Horn -->
+    <path d="M141 88 C139 63 142 38 152 14 C155 14 156 16 155 21 C154 42 159 64 159 88 Q150 93 141 88 Z"
+          fill="url(#hornGold)" stroke="#FFF0A6" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M149 85 C148 63 149 42 153 20" stroke="#FFF0A6" stroke-width="1.6" fill="none" opacity="0.65" stroke-linecap="round"/>
+
+    <!-- Elytra (Armored Wing Covers) -->
+    <path d="M97 144 C88 180 94 228 122 258 C134 270 144 274 150 274 C156 274 166 270 178 258 C206 228 212 180 203 144 C185 151 167 154 150 154 C133 154 115 151 97 144 Z"
+          fill="url(#elytraGold)" stroke="#F5D77A" stroke-width="2.6"/>
+
+    <!-- Scutellum (Triangular Plate at Elytra Junction) -->
+    <path d="M139 149 L161 149 L150 164 Z" fill="#181308" stroke="#F5D77A" stroke-width="1.8" stroke-linejoin="round"/>
+
+    <!-- Elytra Central Suture & Striations -->
+    <path d="M150 164 L150 273" stroke="#181205" stroke-width="3" stroke-linecap="round"/>
+    <path d="M123 160 C117 192 121 230 137 258" stroke="#2D2006" stroke-width="2" fill="none" opacity="0.55" stroke-linecap="round"/>
+    <path d="M177 160 C183 192 179 230 163 258" stroke="#2D2006" stroke-width="2" fill="none" opacity="0.55" stroke-linecap="round"/>
+
+    <!-- Metallic Carapace Sheen -->
+    <path d="M111 163 C106 188 108 214 117 234" stroke="#FFF0A6" stroke-width="4.2" fill="none" stroke-linecap="round" opacity="0.48"/>
+    <path d="M189 166 C193 186 192 206 186 224" stroke="#FFF0A6" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.22"/>
+  </g>
+</svg>

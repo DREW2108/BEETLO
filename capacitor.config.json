@@ -1,0 +1,13 @@
+{
+  "appId": "com.beetlo.app",
+  "appName": "BEETLO",
+  "webDir": "www",
+  "backgroundColor": "#080808",
+  "android": {
+    "backgroundColor": "#080808",
+    "allowMixedContent": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

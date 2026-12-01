@@ -104,6 +104,16 @@ function escapeHTML(value) {
 }
 
 
+function generateId() {
+
+    if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+        return crypto.randomUUID();
+    }
+
+    return `beetlo-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
+}
+
+
 function showToast(message) {
 
     const toast = document.getElementById("toast");
@@ -161,6 +171,7 @@ document.addEventListener("DOMContentLoaded", () => {
     initializeTheme();
     initializeNavigation();
     initializeThemePanel();
+    initializePWA();
     initializeOnboarding();
     initializeWorkoutForm();
     initializeProfileForm();
@@ -365,18 +376,18 @@ function initializeTheme() {
 
     if (savedTheme === "custom" && savedColor) {
 
-        applyCustomTheme(savedColor);
+        applyCustomTheme(savedColor, true);
 
     } else {
 
-        applyTheme(savedTheme);
+        applyTheme(savedTheme, true);
 
     }
 
 }
 
 
-function applyTheme(theme) {
+function applyTheme(theme, silent = false) {
 
     const validThemes = [
         "gold",
@@ -408,11 +419,13 @@ function applyTheme(theme) {
 
     });
 
-    showToast(`Tema ${theme.toUpperCase()} activado.`);
+    if (!silent) {
+        showToast(`Tema ${theme.toUpperCase()} activado.`);
+    }
 }
 
 
-function applyCustomTheme(color) {
+function applyCustomTheme(color, silent = false) {
 
     if (!/^#[0-9A-Fa-f]{6}$/.test(color)) return;
 
@@ -442,11 +455,16 @@ function applyCustomTheme(color) {
     localStorage.setItem(STORAGE_KEYS.theme, "custom");
     localStorage.setItem(STORAGE_KEYS.customColor, color);
 
+    const customInput = document.getElementById("custom-color");
+    if (customInput) customInput.value = color;
+
     document.querySelectorAll(".theme-option").forEach(button => {
         button.classList.remove("selected");
     });
 
-    showToast("Color personalizado aplicado.");
+    if (!silent) {
+        showToast("Color personalizado aplicado.");
+    }
 }
 
 
@@ -481,12 +499,23 @@ function initializeThemePanel() {
     const panel = document.getElementById("theme-panel");
     const close = document.getElementById("close-themes");
 
-    toggle.addEventListener("click", () => {
+    toggle.addEventListener("click", event => {
+        event.stopPropagation();
         panel.classList.toggle("open");
     });
 
     close.addEventListener("click", () => {
         panel.classList.remove("open");
+    });
+
+    document.addEventListener("click", event => {
+        if (
+            panel.classList.contains("open") &&
+            !panel.contains(event.target) &&
+            !toggle.contains(event.target)
+        ) {
+            panel.classList.remove("open");
+        }
     });
 
     document.querySelectorAll(".theme-option").forEach(button => {
@@ -552,7 +581,7 @@ function initializeWorkoutForm() {
 
         const record = {
 
-            id: crypto.randomUUID(),
+            id: generateId(),
 
             exercise,
             sets,
@@ -786,6 +815,8 @@ function renderWeeklyChart() {
         return `
             <div class="chart-column">
 
+                <small class="chart-value">${day.total}</small>
+
                 <div
                     class="chart-bar"
                     style="height:${height}%; animation-delay:${index * 80}ms"
@@ -948,4 +979,109 @@ function renderEverything() {
 
     fillProfileForm();
 
+}
+
+
+/* =====================================================
+   14. PWA & MOBILE INSTALLATION
+===================================================== */
+
+let deferredInstallPrompt = null;
+
+function isStandaloneApp() {
+
+    return Boolean(
+        window.matchMedia("(display-mode: standalone)").matches ||
+        window.navigator.standalone === true ||
+        window.Capacitor?.isNativePlatform?.()
+    );
+}
+
+function initializePWA() {
+
+    const topbarInstallBtn = document.getElementById("install-app-btn");
+    const profileInstallBtn = document.getElementById("profile-install-btn");
+    const installStatus = document.getElementById("app-install-status");
+    const installModal = document.getElementById("install-modal");
+    const closeInstallModal = document.getElementById("close-install-modal");
+
+    if (
+        "serviceWorker" in navigator &&
+        (window.location.protocol === "https:" || window.location.protocol === "http:")
+    ) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {
+            // Service worker registration skipped in unsupported environments
+        });
+    }
+
+    const updateInstallUI = () => {
+
+        if (isStandaloneApp()) {
+            if (topbarInstallBtn) topbarInstallBtn.hidden = true;
+            if (profileInstallBtn) profileInstallBtn.hidden = true;
+            if (installStatus) {
+                installStatus.textContent =
+                    "BEETLO ya está ejecutándose como aplicación instalada en tu teléfono.";
+            }
+            return;
+        }
+
+        const isMobileViewport = window.matchMedia("(max-width: 900px)").matches;
+        if (topbarInstallBtn) {
+            topbarInstallBtn.hidden = !(deferredInstallPrompt || isMobileViewport);
+        }
+    };
+
+    const triggerInstall = async () => {
+
+        if (deferredInstallPrompt) {
+            deferredInstallPrompt.prompt();
+            const choice = await deferredInstallPrompt.userChoice;
+            deferredInstallPrompt = null;
+            updateInstallUI();
+
+            if (choice.outcome === "accepted") {
+                showToast("Instalando BEETLO en tu dispositivo.");
+            }
+            return;
+        }
+
+        if (installModal) {
+            installModal.classList.add("open");
+        }
+    };
+
+    window.addEventListener("beforeinstallprompt", event => {
+        event.preventDefault();
+        deferredInstallPrompt = event;
+        updateInstallUI();
+    });
+
+    window.addEventListener("appinstalled", () => {
+        deferredInstallPrompt = null;
+        updateInstallUI();
+        showToast("BEETLO instalada en tu dispositivo.");
+    });
+
+    if (topbarInstallBtn) {
+        topbarInstallBtn.addEventListener("click", triggerInstall);
+    }
+
+    if (profileInstallBtn) {
+        profileInstallBtn.addEventListener("click", triggerInstall);
+    }
+
+    if (closeInstallModal && installModal) {
+        closeInstallModal.addEventListener("click", () => {
+            installModal.classList.remove("open");
+        });
+
+        installModal.addEventListener("click", event => {
+            if (event.target === installModal) {
+                installModal.classList.remove("open");
+            }
+        });
+    }
+
+    updateInstallUI();
 }

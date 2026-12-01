@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">BEETLO</string>
+    <string name="title_activity_main">BEETLO</string>
+    <string name="package_name">com.beetlo.app</string>
+    <string name="custom_url_scheme">com.beetlo.app</string>
+</resources>

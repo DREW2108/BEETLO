@@ -23,6 +23,11 @@
     --sidebar-width: 250px;
     --radius: 18px;
 
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left: env(safe-area-inset-left, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
+
     --transition: 250ms ease;
 }
 
@@ -80,6 +85,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
 }
 
 html {
@@ -88,17 +94,21 @@ html {
 
 body {
     min-height: 100vh;
+    min-height: 100dvh;
     background: var(--bg);
     color: var(--text);
     font-family: "Segoe UI", Arial, sans-serif;
     overflow-x: hidden;
+    overscroll-behavior-y: contain;
 }
 
 button,
+a,
 input,
 select,
 textarea {
     font: inherit;
+    touch-action: manipulation;
 }
 
 button {
@@ -315,7 +325,8 @@ textarea:focus-visible {
     gap: 15px;
 }
 
-.theme-button {
+.theme-button,
+.install-button {
     display: flex;
     align-items: center;
     gap: 9px;
@@ -331,12 +342,23 @@ textarea:focus-visible {
     transition: var(--transition);
 }
 
-.theme-button span:first-child {
+.install-button {
+    border-color: rgba(var(--accent-rgb), .35);
+    color: var(--accent);
+}
+
+.install-button[hidden] {
+    display: none;
+}
+
+.theme-button span:first-child,
+.install-button span:first-child {
     color: var(--accent);
     font-size: 18px;
 }
 
-.theme-button:hover {
+.theme-button:hover,
+.install-button:hover {
     border-color: var(--accent);
     box-shadow: 0 0 18px rgba(var(--accent-rgb), .12);
 }
@@ -705,6 +727,119 @@ textarea:focus-visible {
     font-weight: 700;
 }
 
+.secondary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 14px 20px;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    background: var(--surface-2);
+    color: var(--text);
+    text-decoration: none;
+
+    font-size: 11px;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.secondary-button:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.app-install-card h2 {
+    margin-top: 8px;
+}
+
+.app-install-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.app-install-actions .full-button {
+    margin-top: 0;
+}
+
+.install-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 700;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, .86);
+    backdrop-filter: blur(12px);
+}
+
+.install-modal-overlay.open {
+    display: flex;
+    animation: fadeIn .25s ease;
+}
+
+.install-modal {
+    width: min(420px, 100%);
+    padding: 24px;
+    background: #141414;
+    border: 1px solid rgba(var(--accent-rgb), .3);
+    border-radius: 20px;
+    box-shadow: 0 24px 80px #000;
+}
+
+.install-modal .panel-heading {
+    margin-bottom: 18px;
+}
+
+.install-modal .panel-heading h3 {
+    margin-top: 6px;
+}
+
+#close-install-modal {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 18px;
+    width: 36px;
+    height: 36px;
+}
+
+.install-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.install-step {
+    padding: 14px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.install-step strong {
+    display: block;
+    font-size: 12px;
+    color: var(--accent);
+    margin-bottom: 5px;
+}
+
+.install-step p {
+    font-size: 11px;
+    line-height: 1.55;
+    color: var(--muted);
+}
+
+.install-step code {
+    color: var(--text);
+}
+
 /* 10. SECTION HEADINGS */
 
 .section-heading {
@@ -891,6 +1026,7 @@ textarea:focus-visible {
 .activity-details {
     flex: 1;
     min-width: 0;
+    word-break: break-word;
 }
 
 .activity-details strong {
@@ -981,7 +1117,13 @@ textarea:focus-visible {
     flex-direction: column;
     justify-content: flex-end;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
+}
+
+.chart-value {
+    font-size: 9px;
+    color: var(--muted);
+    font-weight: 700;
 }
 
 .chart-bar {
@@ -1096,10 +1238,10 @@ textarea:focus-visible {
     z-index: 500;
 
     display: none;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
 
-    padding: 20px;
+    padding: calc(20px + var(--safe-top)) 16px calc(24px + var(--safe-bottom));
     overflow-y: auto;
 
     background: rgba(0, 0, 0, .94);
@@ -1113,6 +1255,7 @@ textarea:focus-visible {
 
 .onboarding-card {
     width: min(480px, 100%);
+    margin: auto;
     padding: 35px;
 
     background: #141414;
@@ -1334,11 +1477,20 @@ textarea:focus-visible {
 
     .main-content {
         margin-left: 0;
-        padding: 0 17px 100px;
+        padding: 0 calc(16px + var(--safe-right)) calc(98px + var(--safe-bottom)) calc(16px + var(--safe-left));
     }
 
     .topbar {
-        min-height: 75px;
+        position: sticky;
+        top: 0;
+        z-index: 90;
+        min-height: calc(64px + var(--safe-top));
+        padding-top: var(--safe-top);
+        margin: 0 calc(-16px - var(--safe-right)) 0 calc(-16px - var(--safe-left));
+        padding-left: calc(16px + var(--safe-left));
+        padding-right: calc(16px + var(--safe-right));
+        background: rgba(8, 8, 8, .9);
+        backdrop-filter: blur(16px);
     }
 
     .mobile-brand {
@@ -1364,10 +1516,16 @@ textarea:focus-visible {
     }
 
     .theme-button {
-        width: 38px;
-        height: 38px;
+        width: 42px;
+        height: 42px;
         padding: 0;
         justify-content: center;
+    }
+
+    .install-button {
+        height: 42px;
+        padding: 0 12px;
+        font-size: 11px;
     }
 
     .theme-button span:last-child {
@@ -1375,57 +1533,82 @@ textarea:focus-visible {
     }
 
     .profile-button span {
-        width: 35px;
-        height: 35px;
+        width: 40px;
+        height: 40px;
     }
 
     .theme-panel {
         position: fixed;
-        top: 70px;
+        top: calc(68px + var(--safe-top));
+        left: 12px;
         right: 12px;
+        width: auto;
+        max-height: calc(100dvh - 100px - var(--safe-top));
+        overflow-y: auto;
+    }
+
+    .theme-option {
+        min-height: 40px;
+        padding: 8px 12px;
+        font-size: 11px;
     }
 
     .page {
-        padding-top: 25px;
+        padding-top: 20px;
+        padding-bottom: 24px;
+    }
+
+    .welcome-section {
+        margin-bottom: 22px;
     }
 
     .welcome-section h1 {
-        font-size: 29px;
+        font-size: 28px;
     }
 
     .welcome-section p {
         max-width: 260px;
-        font-size: 11px;
+        font-size: 12px;
     }
 
     .day-badge {
-        width: 53px;
+        width: 54px;
         height: 62px;
     }
 
     .hero-card {
-        min-height: 410px;
+        min-height: auto;
         flex-direction: column;
-        align-items: flex-start;
-        padding: 25px;
+        align-items: stretch;
+        gap: 18px;
+        padding: 22px 20px;
     }
 
     .hero-content h2 {
-        font-size: 29px;
+        font-size: 28px;
     }
 
     .hero-content p {
-        font-size: 11px;
+        font-size: 12px;
+        margin-bottom: 18px;
+    }
+
+    .hero-content .primary-button {
+        width: 100%;
     }
 
     .mascot-hero {
-        width: 190px;
+        width: 175px;
         align-self: center;
-        margin-top: 8px;
+        margin-top: 4px;
     }
 
     .beetle-illustration {
-        max-width: 190px;
+        max-width: 175px;
+    }
+
+    .mascot-name {
+        margin-top: -2px;
     }
 
     .stats-grid {
@@ -1442,11 +1625,11 @@ textarea:focus-visible {
     }
 
     .stat-card>span {
-        font-size: 10px;
+        font-size: 11px;
     }
 
     .stat-card small {
-        font-size: 8px;
+        font-size: 9px;
     }
 
     .section-heading h2 {
@@ -1454,7 +1637,7 @@ textarea:focus-visible {
     }
 
     .content-card {
-        padding: 19px;
+        padding: 18px;
     }
 
     .form-row {
@@ -1462,68 +1645,85 @@ textarea:focus-visible {
     }
 
     .form-group label {
-        font-size: 10px;
+        font-size: 11px;
     }
 
     .form-group input,
-    .form-group select {
-        padding: 12px 10px;
-        font-size: 11px;
+    .form-group select,
+    .form-group textarea {
+        min-height: 48px;
+        padding: 12px 13px;
+        font-size: 16px;
+    }
+
+    .primary-button,
+    .secondary-button {
+        min-height: 48px;
+        font-size: 13px;
     }
 
     .mobile-navigation {
         position: fixed;
         z-index: 200;
-        left: 10px;
-        right: 10px;
-        bottom: 10px;
+        left: calc(10px + var(--safe-left));
+        right: calc(10px + var(--safe-right));
+        bottom: calc(10px + var(--safe-bottom));
 
         display: flex;
         justify-content: space-around;
         align-items: center;
+        gap: 4px;
 
-        padding: 10px 5px;
+        padding: 6px;
 
-        background: rgba(19, 19, 19, .96);
+        background: rgba(17, 17, 17, .96);
         border: 1px solid var(--border);
-        border-radius: 17px;
+        border-radius: 18px;
 
         backdrop-filter: blur(20px);
         box-shadow: 0 10px 40px #000;
     }
 
     .mobile-nav-item {
+        flex: 1;
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 5px;
+        justify-content: center;
+        gap: 3px;
 
         border: none;
+        border-radius: 12px;
         background: transparent;
         color: var(--muted);
 
         min-width: 48px;
-        padding: 5px;
+        min-height: 52px;
+        padding: 6px 4px;
+        transition: var(--transition);
     }
 
     .mobile-nav-item span {
-        font-size: 20px;
+        font-size: 19px;
+        line-height: 1;
     }
 
     .mobile-nav-item small {
-        font-size: 8px;
+        font-size: 10px;
+        font-weight: 600;
     }
 
     .mobile-nav-item.active {
         color: var(--accent);
+        background: rgba(var(--accent-rgb), .12);
     }
 
     .footer {
-        font-size: 8px;
+        font-size: 9px;
     }
 
     .onboarding-card {
-        padding: 23px;
+        padding: 22px 18px;
     }
 
     .onboarding-card h1 {
@@ -1531,12 +1731,14 @@ textarea:focus-visible {
     }
 
     .mascot-profile {
-        padding: 20px;
+        padding: 22px 18px;
     }
 
     .toast {
-        right: 15px;
-        bottom: 90px;
+        left: 16px;
+        right: 16px;
+        bottom: calc(82px + var(--safe-bottom));
+        text-align: center;
     }
 }
 
