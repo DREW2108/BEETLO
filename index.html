@@ -93,7 +93,14 @@
                 <div class="topbar-actions">
                     <button class="install-button" id="install-app-btn" type="button" hidden aria-label="Instalar aplicación">
                         <span>↓</span>
-                        <span>Instalar app</span>
+                        <span>Instalar</span>
+                    </button>
+
+                    <button class="icon-button" id="notifications-shortcut" type="button" aria-label="Notificaciones y tonos" title="Notificaciones y tonos">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                        </svg>
                     </button>
 
                     <button class="theme-button" id="theme-toggle" type="button" aria-label="Personalizar tema">
@@ -754,6 +761,100 @@
 
                     </form>
 
+                </div>
+
+                <div class="content-card notifications-card" id="notifications-card">
+                    <span class="eyebrow">RECORDATORIOS Y SONIDOS</span>
+                    <h2>Notificaciones y tono</h2>
+                    <p>Programa tus recordatorios de entrenamiento y selecciona el tono guardado en tu teléfono.</p>
+
+                    <div class="permission-banner" id="notify-permission-banner">
+                        <div>
+                            <strong id="notify-permission-title">Permiso de notificaciones</strong>
+                            <small id="notify-permission-desc">Activa los avisos para recibir tus recordatorios diarios.</small>
+                        </div>
+                        <button type="button" class="secondary-button compact-button" id="request-notify-permission-btn">
+                            Activar
+                        </button>
+                    </div>
+
+                    <div class="notify-toggle-row">
+                        <div>
+                            <strong>Recordatorio diario</strong>
+                            <small>Envía una notificación a la hora elegida.</small>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="notify-enabled">
+                            <span class="switch-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="notify-time">Hora del recordatorio</label>
+                            <input type="time" id="notify-time" value="18:00">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="notify-title">Título</label>
+                            <input type="text" id="notify-title" value="¡Hora de entrenar con BEETLO!" maxlength="60">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notify-message">Mensaje de notificación</label>
+                        <input type="text" id="notify-message" value="Tu escarabajo rinoceronte espera tu sesión de hoy." maxlength="140">
+                    </div>
+
+                    <div class="notify-toggle-row">
+                        <div>
+                            <strong>Aviso al subir de nivel</strong>
+                            <small>Notifica cuando tu Beetlo evoluciona.</small>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="notify-levelup" checked>
+                            <span class="switch-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="tone-section">
+                        <div class="tone-section-header">
+                            <div>
+                                <span class="eyebrow">TONO DEL TELÉFONO</span>
+                                <strong id="selected-tone-name">Predeterminado del teléfono</strong>
+                            </div>
+                            <button type="button" class="secondary-button compact-button" id="preview-tone-btn">
+                                Probar ▶
+                            </button>
+                        </div>
+
+                        <div class="tone-picker-actions">
+                            <button type="button" class="secondary-button" id="pick-system-tone-btn">
+                                Tonos del teléfono
+                            </button>
+                            <button type="button" class="secondary-button" id="pick-audio-file-btn">
+                                Audio (.mp3 / .wav)
+                            </button>
+                            <input type="file" id="web-audio-file-input" accept="audio/*" hidden>
+                        </div>
+
+                        <div class="form-group tone-search-group">
+                            <input type="search" id="tone-search-input" placeholder="Buscar tono guardado...">
+                        </div>
+
+                        <div class="tone-list" id="phone-tones-list" role="radiogroup" aria-label="Lista de tonos de notificación">
+                        </div>
+                    </div>
+
+                    <div class="app-install-actions">
+                        <button type="button" class="primary-button full-button" id="save-notifications-btn">
+                            Guardar notificaciones y tono
+                        </button>
+                        <button type="button" class="secondary-button full-button" id="test-notification-btn">
+                            Enviar notificación de prueba
+                            <span>↗</span>
+                        </button>
+                    </div>
                 </div>
 
                 <div class="content-card app-install-card" id="profile-app-card">

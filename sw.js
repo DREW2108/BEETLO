@@ -1,4 +1,4 @@
-const CACHE_NAME = "beetlo-cache-v2";
+const CACHE_NAME = "beetlo-cache-v3";
 
 const APP_SHELL = [
     "./",
@@ -66,6 +66,22 @@ self.addEventListener("fetch", event => {
                 }
                 return response;
             });
+        })
+    );
+});
+
+self.addEventListener("notificationclick", event => {
+    event.notification.close();
+    event.waitUntil(
+        clients.matchAll({ type: "window", includeUncontrolled: true }).then(clientList => {
+            for (const client of clientList) {
+                if ("focus" in client) {
+                    return client.focus();
+                }
+            }
+            if (clients.openWindow) {
+                return clients.openWindow("./");
+            }
         })
     );
 });

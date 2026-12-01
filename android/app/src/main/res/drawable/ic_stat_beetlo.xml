@@ -1,0 +1,23 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="300"
+    android:viewportHeight="300"
+    android:tint="#FFFFFF">
+    <!-- Faceless Rhinoceros Beetle Silhouette for Android Status Bar -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M141,88 C139,63 142,38 152,14 C155,14 156,16 155,21 C154,42 159,64 159,88 Q150,93 141,88 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M150,88 C114,88 94,106 96,135 C100,145 123,150 150,150 C177,150 200,145 204,135 C206,106 186,88 150,88 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M97,144 C88,180 94,228 122,258 C134,270 144,274 150,274 C156,274 166,270 178,258 C206,228 212,180 203,144 C185,151 167,154 150,154 C133,154 115,151 97,144 Z" />
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="12"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M114,118 L84,100 L66,64 L74,44 M186,118 L216,100 L234,64 L226,44 M104,152 L64,150 L48,184 L40,206 M196,152 L236,150 L252,184 L260,206 M108,192 L68,214 L58,252 L68,274 M192,192 L232,214 L242,252 L232,274" />
+</vector>
