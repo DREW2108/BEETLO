@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+    <meta name="description" content="BEETLO - Tu entrenamiento, tu evolución.">
+    <title>BEETLO | Build Your Strength</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <!-- APP -->
+    <div class="app" id="app">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">B</div>
+                <div>
+                    <h1>BEETLO</h1>
+                    <span>BUILD YOUR STRENGTH</span>
+                </div>
+            </div>
+
+            <div class="sidebar-label">MENU PRINCIPAL</div>
+
+            <nav class="navigation">
+                <button class="nav-item active" data-page="dashboard">
+                    <span>⌂</span> Inicio
+                </button>
+
+                <button class="nav-item" data-page="training">
+                    <span>✦</span> Entrenamiento
+                </button>
+
+                <button class="nav-item" data-page="history">
+                    <span>▤</span> Historial
+                </button>
+
+                <button class="nav-item" data-page="statistics">
+                    <span>◷</span> Estadísticas
+                </button>
+
+                <button class="nav-item" data-page="mascot">
+                    <span>♧</span> Mi Beetlo
+                </button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <button class="nav-item" data-page="profile">
+                    <span>⚙</span> Mi perfil
+                </button>
+
+                <div class="sidebar-user">
+                    <div class="user-avatar" id="sidebar-avatar">B</div>
+                    <div>
+                        <strong id="sidebar-name">Atleta</strong>
+                        <span>Mi espacio personal</span>
+                    </div>
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- MAIN -->
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div class="mobile-brand">
+                    <div class="brand-icon">B</div>
+                    <strong>BEETLO</strong>
+                </div>
+
+                <div class="page-heading">
+                    <span id="page-date"></span>
+                    <h2 id="page-title">Dashboard</h2>
+                </div>
+
+                <div class="topbar-actions">
+                    <button class="theme-button" id="theme-toggle">
+                        <span>◉</span>
+                        <span>Personalizar tema</span>
+                    </button>
+
+                    <button class="profile-button" data-page="profile">
+                        <span id="topbar-avatar">B</span>
+                    </button>
+                </div>
+
+            </header>
+
+            <!-- THEME PANEL -->
+            <section class="theme-panel" id="theme-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Personaliza BEETLO</h3>
+                        <p>Elige tu identidad visual.</p>
+                    </div>
+                    <button id="close-themes">✕</button>
+                </div>
+
+                <div class="theme-group">
+                    <span class="theme-label">CLASSIC</span>
+
+                    <div class="theme-options">
+                        <button class="theme-option" data-theme="gold">
+                            <i style="--swatch:#D4AF37"></i>
+                            Gold
+                        </button>
+
+                        <button class="theme-option" data-theme="white">
+                            <i style="--swatch:#F5F5F5"></i>
+                            Silver
+                        </button>
+                    </div>
+                </div>
+
+                <div class="theme-group">
+                    <span class="theme-label">NEON COLLECTION</span>
+
+                    <div class="theme-options">
+                        <button class="theme-option" data-theme="purple">
+                            <i style="--swatch:#B026FF"></i>
+                            Purple
+                        </button>
+
+                        <button class="theme-option" data-theme="blue">
+                            <i style="--swatch:#00E5FF"></i>
+                            Cyber Blue
+                        </button>
+
+                        <button class="theme-option" data-theme="green">
+                            <i style="--swatch:#39FF14"></i>
+                            Toxic Green
+                        </button>
+
+                        <button class="theme-option" data-theme="pink">
+                            <i style="--swatch:#FF1493"></i>
+                            Neon Pink
+                        </button>
+
+                        <button class="theme-option" data-theme="orange">
+                            <i style="--swatch:#FF6D00"></i>
+                            Orange
+                        </button>
+
+                        <button class="theme-option" data-theme="neongold">
+                            <i style="--swatch:#FFD700"></i>
+                            Neon Gold
+                        </button>
+                    </div>
+                </div>
+
+                <div class="theme-group">
+                    <span class="theme-label">CUSTOM COLOR</span>
+
+                    <label class="custom-color">
+                        <span>Seleccionar color personalizado</span>
+                        <input type="color" id="custom-color" value="#D4AF37">
+                    </label>
+                </div>
+
+            </section>
+
+            <!-- DASHBOARD -->
+            <section class="page active" id="page-dashboard">
+
+                <div class="welcome-section">
+                    <div>
+                        <span class="eyebrow">TU CAMINO COMIENZA AQUÍ</span>
+                        <h1>Hola, <span id="welcome-name">Atleta</span>.</h1>
+                        <p>Cada repetición cuenta. Cada día construyes algo más fuerte.</p>
+                    </div>
+
+                    <div class="day-badge">
+                        <span>HOY</span>
+                        <strong id="today-date">01</strong>
+                    </div>
+                </div>
+
+                <!-- MASCOT HERO -->
+                <div class="hero-card">
+
+                    <div class="hero-content">
+                        <span class="eyebrow">TU COMPAÑERO DE ENTRENAMIENTO</span>
+
+                        <h2>¡Vamos a<br>hacernos más fuertes!</h2>
+
+                        <p>
+                            Tu progreso también es el mío.
+                            ¿Qué vamos a entrenar hoy?
+                        </p>
+
+                        <button class="primary-button" data-page="training">
+                            Comenzar entrenamiento
+                            <span>↗</span>
+                        </button>
+                    </div>
+
+                    <div class="mascot-hero">
+                        <div class="mascot-glow"></div>
+
+                        <svg class="beetle-illustration" viewBox="0 0 300 260" xmlns="http://www.w3.org/2000/svg"
+                            role="img" aria-label="Escarabajo rinoceronte ilustrado">
+
+                            <defs>
+                                <linearGradient id="shell" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#FFF0A6" />
+                                    <stop offset="35%" stop-color="#D4AF37" />
+                                    <stop offset="75%" stop-color="#926A16" />
+                                    <stop offset="100%" stop-color="#F5D77A" />
+                                </linearGradient>
+
+                                <linearGradient id="darkShell" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#D6B45D" />
+                                    <stop offset="100%" stop-color="#49320C" />
+                                </linearGradient>
+                            </defs>
+
+                            <!-- ANTENNAS -->
+                            <path d="M112 73 Q78 18 54 48" stroke="url(#shell)" stroke-width="7" fill="none"
+                                stroke-linecap="round" />
+
+                            <path d="M188 73 Q222 18 246 48" stroke="url(#shell)" stroke-width="7" fill="none"
+                                stroke-linecap="round" />
+
+                            <!-- LEGS -->
+                            <g stroke="url(#darkShell)" stroke-width="12" fill="none" stroke-linecap="round">
+
+                                <path d="M91 132 L50 155 L27 184" />
+                                <path d="M87 164 L48 194 L35 224" />
+
+                                <path d="M209 132 L250 155 L273 184" />
+                                <path d="M213 164 L252 194 L265 224" />
+                            </g>
+
+                            <!-- BODY -->
+                            <ellipse cx="150" cy="153" rx="83" ry="91" fill="url(#darkShell)" stroke="#F5D77A"
+                                stroke-width="3" />
+
+                            <!-- SHELL -->
+                            <path d="M150 69
+                                     C85 69 67 116 73 172
+                                     C79 224 117 245 150 245
+                                     C183 245 221 224 227 172
+                                     C233 116 215 69 150 69Z" fill="url(#shell)" stroke="#F5D77A" stroke-width="3" />
+
+                            <path d="M150 74 L150 239" stroke="#765413" stroke-width="2" opacity=".65" />
+
+                            <path d="M95 110 Q112 88 133 90" stroke="#FFF0A6" stroke-width="5" fill="none"
+                                stroke-linecap="round" opacity=".6" />
+
+                            <!-- HEAD -->
+                            <ellipse cx="150" cy="82" rx="44" ry="36" fill="url(#darkShell)" stroke="#F5D77A"
+                                stroke-width="3" />
+
+                            <!-- HORN -->
+                            <path d="M150 74
+                                     C134 53 133 28 147 9
+                                     C147 31 167 37 162 62
+                                     L159 78Z" fill="url(#shell)" stroke="#F5D77A" stroke-width="3" />
+
+                            <!-- EYES -->
+                            <ellipse cx="133" cy="85" rx="7" ry="9" fill="#080808" />
+                            <ellipse cx="167" cy="85" rx="7" ry="9" fill="#080808" />
+
+                            <circle cx="135" cy="82" r="2.5" fill="#FFF0A6" />
+                            <circle cx="169" cy="82" r="2.5" fill="#FFF0A6" />
+
+                            <!-- SMILE -->
+                            <path d="M141 101 Q150 109 159 101" stroke="#080808" stroke-width="3" fill="none"
+                                stroke-linecap="round" />
+
+                        </svg>
+
+                        <div class="mascot-name">
+                            <strong>BEETLO</strong>
+                            <span>TU COMPAÑERO</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- STATS -->
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">TU ACTIVIDAD</span>
+                        <h2>Resumen de hoy</h2>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+                        <div class="stat-icon">✦</div>
+                        <span>Ejercicios</span>
+                        <strong id="stat-exercises">0</strong>
+                        <small>Registrados hoy</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon">↗</div>
+                        <span>Repeticiones</span>
+                        <strong id="stat-reps">0</strong>
+                        <small>Total de hoy</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon">◷</div>
+                        <span>Entrenamientos</span>
+                        <strong id="stat-workouts">0</strong>
+                        <small>Sesiones completadas</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon">★</div>
+                        <span>Experiencia</span>
+                        <strong id="stat-xp">0 XP</strong>
+                        <small>Tu evolución</small>
+                    </article>
+
+                </div>
+
+                <!-- RECENT ACTIVITY -->
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">TU HISTORIAL</span>
+                        <h2>Actividad reciente</h2>
+                    </div>
+
+                    <button class="text-button" data-page="history">
+                        Ver todo →
+                    </button>
+                </div>
+
+                <div class="activity-list" id="recent-activity">
+                    <div class="empty-state">
+                        <span>✦</span>
+                        <p>Aún no tienes entrenamientos registrados.</p>
+                        <small>Tu primera repetición está esperando.</small>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- TRAINING -->
+            <section class="page" id="page-training">
+
+                <div class="page-intro">
+                    <span class="eyebrow">TU FUERZA, TU RITMO</span>
+                    <h1>Entrenamiento</h1>
+                    <p>Registra tus ejercicios y construye tu progreso.</p>
+                </div>
+
+                <div class="content-card">
+
+                    <h2>Registrar ejercicio</h2>
+                    <p>Guarda tu entrenamiento de hoy.</p>
+
+                    <form id="workout-form">
+
+                        <div class="form-group">
+                            <label for="exercise-name">Ejercicio</label>
+
+                            <select id="exercise-name" required>
+                                <option value="">Selecciona un ejercicio</option>
+                                <optgroup label="Pecho y brazos">
+                                    <option value="Flexiones">Flexiones</option>
+                                    <option value="Flexiones diamante">Flexiones diamante</option>
+                                    <option value="Fondos">Fondos</option>
+                                </optgroup>
+
+                                <optgroup label="Piernas">
+                                    <option value="Sentadillas">Sentadillas</option>
+                                    <option value="Zancadas">Zancadas</option>
+                                    <option value="Elevaciones de pantorrilla">Elevaciones de pantorrilla</option>
+                                </optgroup>
+
+                                <optgroup label="Abdomen">
+                                    <option value="Abdominales">Abdominales</option>
+                                    <option value="Plancha">Plancha</option>
+                                    <option value="Elevaciones de piernas">Elevaciones de piernas</option>
+                                </optgroup>
+
+                                <optgroup label="Cardio">
+                                    <option value="Jumping Jacks">Jumping Jacks</option>
+                                    <option value="Burpees">Burpees</option>
+                                    <option value="Mountain Climbers">Mountain Climbers</option>
+                                </optgroup>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+                                <label for="exercise-sets">Series</label>
+                                <input type="number" id="exercise-sets" min="1" max="100" value="3" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="exercise-reps">Repeticiones por serie</label>
+                                <input type="number" id="exercise-reps" min="0" max="10000" value="10" required>
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+                            <label for="exercise-duration">Duración en minutos (opcional)</label>
+                            <input type="number" id="exercise-duration" min="0" max="1440" placeholder="Ej. 5">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="exercise-date">Fecha</label>
+                            <input type="date" id="exercise-date" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="exercise-notes">Notas (opcional)</label>
+                            <textarea id="exercise-notes" placeholder="¿Cómo te sentiste?"></textarea>
+                        </div>
+
+                        <button class="primary-button full-button" type="submit">
+                            Guardar entrenamiento
+                            <span>↗</span>
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+            <!-- HISTORY -->
+            <section class="page" id="page-history">
+
+                <div class="page-intro">
+                    <span class="eyebrow">CADA DÍA CUENTA</span>
+                    <h1>Mi historial</h1>
+                    <p>Consulta todos tus entrenamientos.</p>
+                </div>
+
+                <div class="content-card">
+                    <div class="history-header">
+                        <h2>Mis registros</h2>
+                        <span id="history-count">0 registros</span>
+                    </div>
+
+                    <div id="history-list" class="activity-list">
+                        <div class="empty-state">
+                            <span>▤</span>
+                            <p>Aún no tienes registros.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- STATISTICS -->
+            <section class="page" id="page-statistics">
+
+                <div class="page-intro">
+                    <span class="eyebrow">MIDE TU EVOLUCIÓN</span>
+                    <h1>Estadísticas</h1>
+                    <p>Descubre cuánto has avanzado.</p>
+                </div>
+
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+                        <div class="stat-icon">↗</div>
+                        <span>Total de repeticiones</span>
+                        <strong id="total-reps">0</strong>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon">✦</div>
+                        <span>Ejercicios registrados</span>
+                        <strong id="total-exercises">0</strong>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon">◷</div>
+                        <span>Días activos</span>
+                        <strong id="active-days">0</strong>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon">★</div>
+                        <span>Experiencia</span>
+                        <strong id="total-xp">0 XP</strong>
+                    </article>
+
+                </div>
+
+                <div class="content-card chart-card">
+                    <h2>Actividad de los últimos 7 días</h2>
+                    <p>Repeticiones registradas por día.</p>
+
+                    <div class="chart" id="weekly-chart"></div>
+                </div>
+
+            </section>
+
+            <!-- MASCOT -->
+            <section class="page" id="page-mascot">
+
+                <div class="page-intro">
+                    <span class="eyebrow">TU COMPAÑERO DE BATALLA</span>
+                    <h1>Mi Beetlo</h1>
+                    <p>Tu esfuerzo también construye su evolución.</p>
+                </div>
+
+                <div class="content-card mascot-profile">
+
+                    <div class="mascot-large">
+                        <svg viewBox="0 0 300 260" class="beetle-illustration">
+                            <ellipse cx="150" cy="153" rx="83" ry="91" fill="#926A16" />
+                            <path
+                                d="M150 69 C85 69 67 116 73 172 C79 224 117 245 150 245 C183 245 221 224 227 172 C233 116 215 69 150 69Z"
+                                fill="var(--accent)" stroke="#F5D77A" stroke-width="3" />
+                            <path d="M150 74 L150 239" stroke="#765413" stroke-width="2" />
+                            <ellipse cx="150" cy="82" rx="44" ry="36" fill="#926A16" />
+                            <path d="M150 74 C134 53 133 28 147 9 C147 31 167 37 162 62 L159 78Z" fill="var(--accent)"
+                                stroke="#F5D77A" stroke-width="3" />
+                            <ellipse cx="133" cy="85" rx="7" ry="9" fill="#080808" />
+                            <ellipse cx="167" cy="85" rx="7" ry="9" fill="#080808" />
+                            <path d="M141 101 Q150 109 159 101" stroke="#080808" stroke-width="3" fill="none" />
+                            <g stroke="#926A16" stroke-width="12" fill="none" stroke-linecap="round">
+                                <path d="M91 132 L50 155 L27 184" />
+                                <path d="M87 164 L48 194 L35 224" />
+                                <path d="M209 132 L250 155 L273 184" />
+                                <path d="M213 164 L252 194 L265 224" />
+                            </g>
+                        </svg>
+                    </div>
+
+                    <span class="eyebrow">NIVEL DE EVOLUCIÓN</span>
+                    <h2 id="mascot-level">Nivel 1 · Principiante</h2>
+                    <p id="mascot-message">¡Estoy listo para comenzar contigo!</p>
+
+                    <div class="xp-container">
+                        <div class="xp-label">
+                            <span>Experiencia</span>
+                            <strong id="xp-progress-label">0 / 100 XP</strong>
+                        </div>
+
+                        <div class="progress-track">
+                            <div class="progress-fill" id="xp-progress"></div>
+                        </div>
+                    </div>
+
+                    <div class="mascot-reward">
+                        <span>✦</span>
+                        <div>
+                            <strong id="mascot-total-xp">0 XP acumulados</strong>
+                            <p>Completa entrenamientos para subir de nivel.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- PROFILE -->
+            <section class="page" id="page-profile">
+
+                <div class="page-intro">
+                    <span class="eyebrow">TU INFORMACIÓN</span>
+                    <h1>Mi perfil</h1>
+                    <p>Configura tus datos y objetivos.</p>
+                </div>
+
+                <div class="content-card">
+
+                    <form id="profile-form">
+
+                        <div class="form-group">
+                            <label for="profile-name">Nombre</label>
+                            <input type="text" id="profile-name" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="profile-weight">Peso (kg)</label>
+                                <input type="number" id="profile-weight" min="20" max="500" step="0.1" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="profile-height">Altura (cm)</label>
+                                <input type="number" id="profile-height" min="80" max="250" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profile-age">Edad</label>
+                            <input type="number" id="profile-age" min="13" max="100" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profile-goal">Objetivo</label>
+                            <select id="profile-goal">
+                                <option value="muscle">Ganar masa muscular</option>
+                                <option value="strength">Aumentar fuerza</option>
+                                <option value="resistance">Mejorar resistencia</option>
+                                <option value="fitness">Mejorar condición física</option>
+                                <option value="weight">Perder grasa corporal</option>
+                                <option value="maintenance">Mantenerme activo</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profile-level">Experiencia</label>
+                            <select id="profile-level">
+                                <option value="beginner">Principiante</option>
+                                <option value="intermediate">Intermedio</option>
+                                <option value="advanced">Avanzado</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="primary-button full-button">
+                            Guardar cambios
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+            <footer class="footer">
+                <span>BEETLO © 2026</span>
+                <span>BUILD YOUR STRENGTH. 🪲</span>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- MOBILE NAVIGATION -->
+    <nav class="mobile-navigation">
+
+        <button class="mobile-nav-item active" data-page="dashboard">
+            <span>⌂</span>
+            <small>Inicio</small>
+        </button>
+
+        <button class="mobile-nav-item" data-page="training">
+            <span>✦</span>
+            <small>Entrenar</small>
+        </button>
+
+        <button class="mobile-nav-item" data-page="history">
+            <span>▤</span>
+            <small>Historial</small>
+        </button>
+
+        <button class="mobile-nav-item" data-page="statistics">
+            <span>◷</span>
+            <small>Stats</small>
+        </button>
+
+        <button class="mobile-nav-item" data-page="mascot">
+            <span>♧</span>
+            <small>Beetlo</small>
+        </button>
+
+    </nav>
+
+    <!-- ONBOARDING -->
+    <div class="onboarding-overlay" id="onboarding">
+
+        <div class="onboarding-card">
+
+            <div class="onboarding-logo">B</div>
+
+            <span class="eyebrow">WELCOME TO YOUR EVOLUTION</span>
+
+            <h1>Bienvenido a <span>BEETLO</span></h1>
+
+            <p>Antes de comenzar, queremos conocerte para preparar tu experiencia.</p>
+
+            <form id="onboarding-form">
+
+                <div class="form-group">
+                    <label for="onboarding-name">¿Cómo te llamas?</label>
+                    <input type="text" id="onboarding-name" placeholder="Tu nombre" required>
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="onboarding-weight">Peso (kg)</label>
+                        <input type="number" id="onboarding-weight" min="20" max="500" step="0.1" placeholder="70"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="onboarding-height">Altura (cm)</label>
+                        <input type="number" id="onboarding-height" min="80" max="250" placeholder="175" required>
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="onboarding-age">Edad</label>
+                    <input type="number" id="onboarding-age" min="13" max="100" placeholder="20" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="onboarding-goal">¿Cuál es tu objetivo?</label>
+                    <select id="onboarding-goal" required>
+                        <option value="muscle">Ganar masa muscular</option>
+                        <option value="strength">Aumentar fuerza</option>
+                        <option value="resistance">Mejorar resistencia</option>
+                        <option value="fitness">Mejorar condición física</option>
+                        <option value="weight">Perder grasa corporal</option>
+                        <option value="maintenance">Mantenerme activo</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="onboarding-level">Tu experiencia</label>
+                    <select id="onboarding-level">
+                        <option value="beginner">Principiante</option>
+                        <option value="intermediate">Intermedio</option>
+                        <option value="advanced">Avanzado</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="primary-button full-button">
+                    Comenzar mi evolución
+                    <span>↗</span>
+                </button>
+
+            </form>
+
+            <small class="privacy-note">
+                Tus datos se guardan localmente en este dispositivo.
+                No compartimos tu información.
+            </small>
+
+        </div>
+
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>
