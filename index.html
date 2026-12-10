@@ -91,11 +91,6 @@
                 </div>
 
                 <div class="topbar-actions">
-                    <button class="install-button" id="install-app-btn" type="button" hidden aria-label="Instalar aplicación">
-                        <span>↓</span>
-                        <span>Instalar</span>
-                    </button>
-
                     <button class="icon-button" id="notifications-shortcut" type="button" aria-label="Notificaciones y tonos" title="Notificaciones y tonos">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
@@ -105,7 +100,7 @@
 
                     <button class="theme-button" id="theme-toggle" type="button" aria-label="Personalizar tema">
                         <span>◉</span>
-                        <span>Personalizar tema</span>
+                        <span>Tema</span>
                     </button>
 
                     <button class="profile-button" data-page="profile" type="button" aria-label="Mi perfil">
@@ -115,79 +110,42 @@
 
             </header>
 
-            <!-- THEME PANEL -->
-            <section class="theme-panel" id="theme-panel">
+            <!-- THEME TOOLBOX (XIAOMI-STYLE VERTICAL SIDE BAR) -->
+            <aside class="theme-panel" id="theme-panel" aria-label="Selector de color">
+                <button id="close-themes" type="button" aria-label="Cerrar selector">✕</button>
 
-                <div class="panel-heading">
-                    <div>
-                        <h3>Personaliza BEETLO</h3>
-                        <p>Elige tu identidad visual.</p>
-                    </div>
-                    <button id="close-themes">✕</button>
+                <div class="theme-toolbox-dots">
+                    <button class="theme-option" type="button" data-theme="gold" title="Gold" aria-label="Tema Gold">
+                        <i style="--swatch:#D4AF37"></i>
+                    </button>
+                    <button class="theme-option" type="button" data-theme="white" title="Silver" aria-label="Tema Silver">
+                        <i style="--swatch:#F5F5F5"></i>
+                    </button>
+                    <button class="theme-option" type="button" data-theme="purple" title="Purple" aria-label="Tema Purple">
+                        <i style="--swatch:#B026FF"></i>
+                    </button>
+                    <button class="theme-option" type="button" data-theme="blue" title="Cyber Blue" aria-label="Tema Cyber Blue">
+                        <i style="--swatch:#00E5FF"></i>
+                    </button>
+                    <button class="theme-option" type="button" data-theme="green" title="Toxic Green" aria-label="Tema Toxic Green">
+                        <i style="--swatch:#39FF14"></i>
+                    </button>
+                    <button class="theme-option" type="button" data-theme="pink" title="Neon Pink" aria-label="Tema Neon Pink">
+                        <i style="--swatch:#FF1493"></i>
+                    </button>
+                    <button class="theme-option" type="button" data-theme="orange" title="Orange" aria-label="Tema Orange">
+                        <i style="--swatch:#FF6D00"></i>
+                    </button>
+                    <button class="theme-option" type="button" data-theme="neongold" title="Neon Gold" aria-label="Tema Neon Gold">
+                        <i style="--swatch:#FFD700"></i>
+                    </button>
                 </div>
 
-                <div class="theme-group">
-                    <span class="theme-label">CLASSIC</span>
-
-                    <div class="theme-options">
-                        <button class="theme-option" data-theme="gold">
-                            <i style="--swatch:#D4AF37"></i>
-                            Gold
-                        </button>
-
-                        <button class="theme-option" data-theme="white">
-                            <i style="--swatch:#F5F5F5"></i>
-                            Silver
-                        </button>
-                    </div>
-                </div>
-
-                <div class="theme-group">
-                    <span class="theme-label">NEON COLLECTION</span>
-
-                    <div class="theme-options">
-                        <button class="theme-option" data-theme="purple">
-                            <i style="--swatch:#B026FF"></i>
-                            Purple
-                        </button>
-
-                        <button class="theme-option" data-theme="blue">
-                            <i style="--swatch:#00E5FF"></i>
-                            Cyber Blue
-                        </button>
-
-                        <button class="theme-option" data-theme="green">
-                            <i style="--swatch:#39FF14"></i>
-                            Toxic Green
-                        </button>
-
-                        <button class="theme-option" data-theme="pink">
-                            <i style="--swatch:#FF1493"></i>
-                            Neon Pink
-                        </button>
-
-                        <button class="theme-option" data-theme="orange">
-                            <i style="--swatch:#FF6D00"></i>
-                            Orange
-                        </button>
-
-                        <button class="theme-option" data-theme="neongold">
-                            <i style="--swatch:#FFD700"></i>
-                            Neon Gold
-                        </button>
-                    </div>
-                </div>
-
-                <div class="theme-group">
-                    <span class="theme-label">CUSTOM COLOR</span>
-
-                    <label class="custom-color">
-                        <span>Seleccionar color personalizado</span>
-                        <input type="color" id="custom-color" value="#D4AF37">
-                    </label>
-                </div>
-
-            </section>
+                <label class="custom-color-dot" title="Color personalizado" aria-label="Color personalizado">
+                    <input type="color" id="custom-color" value="#D4AF37">
+                    <span>+</span>
+                </label>
+            </aside>
 
             <!-- DASHBOARD -->
             <section class="page active" id="page-dashboard">
@@ -409,88 +367,47 @@
             </section>
 
             <!-- TRAINING -->
-            <section class="page" id="page-training">
+            <section class="page page-training" id="page-training">
 
-                <div class="page-intro">
-                    <span class="eyebrow">TU FUERZA, TU RITMO</span>
-                    <h1>Entrenamiento</h1>
-                    <p>Registra tus ejercicios y construye tu progreso.</p>
+                <div class="training-bg-visual" aria-hidden="true">
+                    <img src="assets/training-bg.webp" alt="">
                 </div>
 
-                <div class="content-card">
+                <div class="training-shell">
+                    <div class="page-intro">
+                        <span class="eyebrow">BIBLIOTECA DE EJERCICIOS</span>
+                        <h1>Entrenamiento</h1>
+                        <p>Explora ejercicios para casa y gym. Toca una tarjeta para ver técnica y músculos trabajados.</p>
+                    </div>
 
-                    <h2>Registrar ejercicio</h2>
-                    <p>Guarda tu entrenamiento de hoy.</p>
-
-                    <form id="workout-form">
-
-                        <div class="form-group">
-                            <label for="exercise-name">Ejercicio</label>
-
-                            <select id="exercise-name" required>
-                                <option value="">Selecciona un ejercicio</option>
-                                <optgroup label="Pecho y brazos">
-                                    <option value="Flexiones">Flexiones</option>
-                                    <option value="Flexiones diamante">Flexiones diamante</option>
-                                    <option value="Fondos">Fondos</option>
-                                </optgroup>
-
-                                <optgroup label="Piernas">
-                                    <option value="Sentadillas">Sentadillas</option>
-                                    <option value="Zancadas">Zancadas</option>
-                                    <option value="Elevaciones de pantorrilla">Elevaciones de pantorrilla</option>
-                                </optgroup>
-
-                                <optgroup label="Abdomen">
-                                    <option value="Abdominales">Abdominales</option>
-                                    <option value="Plancha">Plancha</option>
-                                    <option value="Elevaciones de piernas">Elevaciones de piernas</option>
-                                </optgroup>
-
-                                <optgroup label="Cardio">
-                                    <option value="Jumping Jacks">Jumping Jacks</option>
-                                    <option value="Burpees">Burpees</option>
-                                    <option value="Mountain Climbers">Mountain Climbers</option>
-                                </optgroup>
-                            </select>
+                    <div class="training-controls">
+                        <div class="env-tabs" id="env-filter-tabs" role="tablist" aria-label="Lugar de entrenamiento">
+                            <button type="button" class="env-tab active" data-env="all">Todos</button>
+                            <button type="button" class="env-tab" data-env="casa">Casa</button>
+                            <button type="button" class="env-tab" data-env="gym">Gym</button>
                         </div>
 
-                        <div class="form-row">
-
-                            <div class="form-group">
-                                <label for="exercise-sets">Series</label>
-                                <input type="number" inputmode="numeric" id="exercise-sets" min="1" max="100" value="3" required>
-                            </div>
-
-                            <div class="form-group">
-                                <label for="exercise-reps">Repeticiones por serie</label>
-                                <input type="number" inputmode="numeric" id="exercise-reps" min="0" max="10000" value="10" required>
-                            </div>
-
+                        <div class="category-chips" id="category-filter-chips" role="tablist" aria-label="Categorías musculares">
+                            <button type="button" class="category-chip active" data-category="all">Todas</button>
+                            <button type="button" class="category-chip" data-category="pecho">Pecho</button>
+                            <button type="button" class="category-chip" data-category="espalda">Espalda</button>
+                            <button type="button" class="category-chip" data-category="piernas">Piernas</button>
+                            <button type="button" class="category-chip" data-category="hombros">Hombros</button>
+                            <button type="button" class="category-chip" data-category="brazos">Brazos</button>
+                            <button type="button" class="category-chip" data-category="abdomen">Abdomen</button>
+                            <button type="button" class="category-chip" data-category="cardio">Cardio</button>
                         </div>
 
-                        <div class="form-group">
-                            <label for="exercise-duration">Duración en minutos (opcional)</label>
-                            <input type="number" inputmode="numeric" id="exercise-duration" min="0" max="1440" placeholder="Ej. 5">
+                        <div class="form-group training-search-group">
+                            <input type="search" id="exercise-search" placeholder="Buscar ejercicio o músculo (ej. sentadilla, pecho...)">
                         </div>
+                    </div>
 
-                        <div class="form-group">
-                            <label for="exercise-date">Fecha</label>
-                            <input type="date" id="exercise-date" required>
-                        </div>
+                    <div class="exercise-count-bar">
+                        <span id="exercise-catalog-count">26 ejercicios</span>
+                    </div>
 
-                        <div class="form-group">
-                            <label for="exercise-notes">Notas (opcional)</label>
-                            <textarea id="exercise-notes" placeholder="¿Cómo te sentiste?"></textarea>
-                        </div>
-
-                        <button class="primary-button full-button" type="submit">
-                            Guardar entrenamiento
-                            <span>↗</span>
-                        </button>
-
-                    </form>
-
+                    <div class="exercise-grid" id="exercise-catalog-grid"></div>
                 </div>
 
             </section>
@@ -708,35 +625,76 @@
                     <p>Configura tus datos y objetivos.</p>
                 </div>
 
+                <div class="content-card bmi-card" id="bmi-card">
+                    <div class="bmi-header">
+                        <div>
+                            <span class="eyebrow">ÍNDICE DE MASA CORPORAL</span>
+                            <h2>Tu IMC</h2>
+                        </div>
+                        <span class="bmi-badge" id="bmi-category">--</span>
+                    </div>
+
+                    <div class="bmi-value-row">
+                        <strong id="bmi-value">--</strong>
+                        <small id="bmi-summary">Calculado con tu peso y altura actuales.</small>
+                    </div>
+
+                    <div class="bmi-scale" aria-hidden="true">
+                        <div class="bmi-track">
+                            <div class="bmi-marker" id="bmi-marker"></div>
+                        </div>
+                        <div class="bmi-labels">
+                            <span>Bajo</span>
+                            <span>Normal</span>
+                            <span>Sobrepeso</span>
+                            <span>Obesidad</span>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="content-card">
 
-                    <form id="profile-form">
+                    <div class="profile-card-header">
+                        <div>
+                            <span class="eyebrow">DATOS PERSONALES</span>
+                            <h2>Información del atleta</h2>
+                        </div>
+                        <button type="button" class="edit-pencil-button" id="edit-profile-btn" aria-label="Editar perfil" title="Editar perfil">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 20h9"/>
+                                <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+                            </svg>
+                            <span>Editar</span>
+                        </button>
+                    </div>
+
+                    <form id="profile-form" class="profile-locked">
 
                         <div class="form-group">
                             <label for="profile-name">Nombre</label>
-                            <input type="text" id="profile-name" required>
+                            <input type="text" id="profile-name" disabled required>
                         </div>
 
                         <div class="form-row">
                             <div class="form-group">
                                 <label for="profile-weight">Peso (kg)</label>
-                                <input type="number" inputmode="decimal" id="profile-weight" min="20" max="500" step="0.1" required>
+                                <input type="number" inputmode="decimal" id="profile-weight" min="20" max="500" step="0.1" disabled required>
                             </div>
 
                             <div class="form-group">
                                 <label for="profile-height">Altura (cm)</label>
-                                <input type="number" inputmode="numeric" id="profile-height" min="80" max="250" required>
+                                <input type="number" inputmode="numeric" id="profile-height" min="80" max="250" disabled required>
                             </div>
                         </div>
 
                         <div class="form-group">
                             <label for="profile-age">Edad</label>
-                            <input type="number" inputmode="numeric" id="profile-age" min="13" max="100" required>
+                            <input type="number" inputmode="numeric" id="profile-age" min="13" max="100" disabled required>
                         </div>
 
                         <div class="form-group">
                             <label for="profile-goal">Objetivo</label>
-                            <select id="profile-goal">
+                            <select id="profile-goal" disabled>
                                 <option value="muscle">Ganar masa muscular</option>
                                 <option value="strength">Aumentar fuerza</option>
                                 <option value="resistance">Mejorar resistencia</option>
@@ -748,16 +706,21 @@
 
                         <div class="form-group">
                             <label for="profile-level">Experiencia</label>
-                            <select id="profile-level">
+                            <select id="profile-level" disabled>
                                 <option value="beginner">Principiante</option>
                                 <option value="intermediate">Intermedio</option>
                                 <option value="advanced">Avanzado</option>
                             </select>
                         </div>
 
-                        <button type="submit" class="primary-button full-button">
-                            Guardar cambios
-                        </button>
+                        <div class="profile-edit-actions" id="profile-edit-actions" hidden>
+                            <button type="submit" class="primary-button full-button">
+                                Guardar cambios
+                            </button>
+                            <button type="button" class="secondary-button full-button" id="cancel-profile-edit-btn">
+                                Cancelar
+                            </button>
+                        </div>
 
                     </form>
 
@@ -854,25 +817,6 @@
                             Enviar notificación de prueba
                             <span>↗</span>
                         </button>
-                    </div>
-                </div>
-
-                <div class="content-card app-install-card" id="profile-app-card">
-                    <span class="eyebrow">APLICACIÓN MÓVIL</span>
-                    <h2>BEETLO en tu teléfono</h2>
-                    <p id="app-install-status">Instala BEETLO en tu pantalla de inicio o descarga la app para Android y úsala sin conexión.</p>
-
-                    <div class="app-install-actions">
-                        <button type="button" class="primary-button full-button" id="profile-install-btn">
-                            Instalar en este teléfono
-                            <span>↓</span>
-                        </button>
-
-                        <a class="secondary-button full-button" id="download-apk-link"
-                            href="https://github.com/DREW2108/BEETLO/releases/latest" target="_blank" rel="noopener noreferrer">
-                            Descargar APK Android (GitHub)
-                            <span>↗</span>
-                        </a>
                     </div>
                 </div>
 
@@ -994,45 +938,126 @@
 
     </div>
 
-    <!-- INSTALL MODAL -->
-    <div class="install-modal-overlay" id="install-modal" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
-        <div class="install-modal">
+    <!-- EXERCISE DETAIL MODAL -->
+    <div class="ios-modal-overlay" id="exercise-modal" role="dialog" aria-modal="true" aria-labelledby="exercise-modal-title">
+        <div class="ios-modal-sheet">
+            <div class="ios-modal-grabber"></div>
+
+            <div class="exercise-modal-hero">
+                <img id="exercise-modal-img" src="" alt="">
+                <button type="button" class="modal-close-circle" id="close-exercise-modal" aria-label="Cerrar">✕</button>
+                <div class="exercise-modal-badges">
+                    <span class="badge-pill" id="exercise-modal-env">Casa</span>
+                    <span class="badge-pill subtle" id="exercise-modal-cat">Pecho</span>
+                </div>
+            </div>
+
+            <div class="exercise-modal-body">
+                <h2 id="exercise-modal-title">Ejercicio</h2>
+                <p class="exercise-modal-muscles" id="exercise-modal-muscles"></p>
+
+                <div class="exercise-meta-grid">
+                    <div class="exercise-meta-box">
+                        <span>Nivel</span>
+                        <strong id="exercise-modal-level">Intermedio</strong>
+                    </div>
+                    <div class="exercise-meta-box">
+                        <span>Sugerencia</span>
+                        <strong id="exercise-modal-rec">4 × 12 reps</strong>
+                    </div>
+                </div>
+
+                <div class="exercise-guide-block">
+                    <h3>Cómo se hace</h3>
+                    <ol id="exercise-modal-steps"></ol>
+                </div>
+
+                <div class="exercise-guide-block">
+                    <h3>Consejos clave</h3>
+                    <p id="exercise-modal-tip"></p>
+                </div>
+
+                <form class="quick-log-box" id="quick-log-form">
+                    <div class="quick-log-header">
+                        <strong>Registrar sesión rápida</strong>
+                        <span>+10 XP</span>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="quick-sets">Series</label>
+                            <input type="number" inputmode="numeric" id="quick-sets" min="1" max="100" value="3" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="quick-reps">Reps / seg</label>
+                            <input type="number" inputmode="numeric" id="quick-reps" min="1" max="10000" value="12" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="primary-button full-button">
+                        Completar ejercicio (+10 XP)
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- HISTORY EDIT MODAL -->
+    <div class="ios-modal-overlay" id="history-edit-modal" role="dialog" aria-modal="true" aria-labelledby="history-edit-title">
+        <div class="ios-modal-sheet history-edit-sheet">
+            <div class="ios-modal-grabber"></div>
             <div class="panel-heading">
                 <div>
-                    <span class="eyebrow">APP MÓVIL</span>
-                    <h3 id="install-modal-title">Instalar BEETLO</h3>
+                    <span class="eyebrow">HISTORIAL</span>
+                    <h3 id="history-edit-title">Editar registro</h3>
                 </div>
-                <button type="button" id="close-install-modal" aria-label="Cerrar">✕</button>
+                <button type="button" class="modal-close-circle" id="close-history-edit-modal" aria-label="Cerrar">✕</button>
             </div>
 
-            <div class="install-steps" id="install-modal-body">
-                <div class="install-step">
-                    <strong>Android (Chrome / Edge)</strong>
-                    <p>Abre el menú <strong>⋮</strong> del navegador y toca <strong>"Instalar aplicación"</strong> o <strong>"Agregar a la pantalla principal"</strong>.</p>
+            <form id="history-edit-form">
+                <input type="hidden" id="edit-workout-id">
+                <div class="form-group">
+                    <label for="edit-workout-exercise">Ejercicio</label>
+                    <input type="text" id="edit-workout-exercise" required>
                 </div>
 
-                <div class="install-step">
-                    <strong>iPhone / iPad (Safari)</strong>
-                    <p>Toca el botón <strong>Compartir</strong> en la barra inferior y elige <strong>"Agregar a inicio"</strong>.</p>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="edit-workout-sets">Series</label>
+                        <input type="number" inputmode="numeric" id="edit-workout-sets" min="1" max="100" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-workout-reps">Repeticiones</label>
+                        <input type="number" inputmode="numeric" id="edit-workout-reps" min="0" max="10000" required>
+                    </div>
                 </div>
 
-                <div class="install-step">
-                    <strong>Android APK directo</strong>
-                    <p>También puedes descargar el archivo <code>.apk</code> compilado desde los lanzamientos de GitHub.</p>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="edit-workout-duration">Duración (min)</label>
+                        <input type="number" inputmode="numeric" id="edit-workout-duration" min="0" max="1440">
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-workout-date">Fecha</label>
+                        <input type="date" id="edit-workout-date" required>
+                    </div>
                 </div>
-            </div>
 
-            <a class="secondary-button full-button"
-                href="https://github.com/DREW2108/BEETLO/releases/latest" target="_blank" rel="noopener noreferrer">
-                Ir a descargas Android (.apk)
-                <span>↗</span>
-            </a>
+                <div class="form-group">
+                    <label for="edit-workout-notes">Notas</label>
+                    <textarea id="edit-workout-notes" placeholder="Notas del entrenamiento"></textarea>
+                </div>
+
+                <div class="app-install-actions">
+                    <button type="submit" class="primary-button full-button">Guardar cambios</button>
+                    <button type="button" class="secondary-button full-button danger-button" id="delete-workout-btn">Eliminar registro</button>
+                </div>
+            </form>
         </div>
     </div>
 
     <!-- TOAST -->
     <div class="toast" id="toast"></div>
 
+    <script src="js/exercises-data.js"></script>
     <script src="js/app.js"></script>
 
 </body>

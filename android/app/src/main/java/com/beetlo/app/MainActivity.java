@@ -7,6 +7,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(BeetloNotificationsPlugin.class);
+        registerPlugin(BeetloThemeIconPlugin.class);
         super.onCreate(savedInstanceState);
     }
 }

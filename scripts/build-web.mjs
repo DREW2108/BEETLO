@@ -16,7 +16,8 @@ const filesToCopy = [
 const dirsToCopy = [
     "css",
     "js",
-    "icons"
+    "icons",
+    "assets"
 ];
 
 for (const file of filesToCopy) {

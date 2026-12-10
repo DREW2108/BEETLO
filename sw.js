@@ -1,11 +1,13 @@
-const CACHE_NAME = "beetlo-cache-v3";
+const CACHE_NAME = "beetlo-cache-v4";
 
 const APP_SHELL = [
     "./",
     "./index.html",
     "./css/styles.css",
+    "./js/exercises-data.js",
     "./js/app.js",
     "./manifest.webmanifest",
+    "./assets/training-bg.webp",
     "./icons/icon.svg",
     "./icons/icon-192.png",
     "./icons/icon-512.png",

@@ -176,7 +176,8 @@ document.addEventListener("DOMContentLoaded", () => {
     initializePWA();
     initializeNotifications();
     initializeOnboarding();
-    initializeWorkoutForm();
+    initializeTrainingCatalog();
+    initializeHistoryEditModal();
     initializeProfileForm();
 
     if (profile) {
@@ -209,9 +210,6 @@ function initializeDate() {
 
     document.getElementById("today-date").textContent =
         String(now.getDate()).padStart(2, "0");
-
-    document.getElementById("exercise-date").value =
-        localDateString();
 }
 
 
@@ -390,18 +388,73 @@ function initializeTheme() {
 }
 
 
+const THEME_PRESET_COLORS = {
+    gold: "#D4AF37",
+    white: "#F5F5F5",
+    purple: "#B026FF",
+    blue: "#00E5FF",
+    green: "#39FF14",
+    pink: "#FF1493",
+    orange: "#FF6D00",
+    neongold: "#FFD700"
+};
+
+function findNearestPresetTheme(hex) {
+
+    const r = parseInt(hex.slice(1, 3), 16);
+    const g = parseInt(hex.slice(3, 5), 16);
+    const b = parseInt(hex.slice(5, 7), 16);
+
+    let bestTheme = "gold";
+    let bestDist = Infinity;
+
+    for (const [name, presetHex] of Object.entries(THEME_PRESET_COLORS)) {
+        const pr = parseInt(presetHex.slice(1, 3), 16);
+        const pg = parseInt(presetHex.slice(3, 5), 16);
+        const pb = parseInt(presetHex.slice(5, 7), 16);
+        const dist = ((r - pr) ** 2) + ((g - pg) ** 2) + ((b - pb) ** 2);
+        if (dist < bestDist) {
+            bestDist = dist;
+            bestTheme = name;
+        }
+    }
+    return bestTheme;
+}
+
+function updateDynamicWebIcon(accentHex) {
+
+    const lightHex = mixColor(accentHex, "#FFFFFF", 0.35);
+    const darkHex = mixColor(accentHex, "#080808", 0.65);
+
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0B0B0D"/><rect x="14" y="14" width="484" height="484" rx="102" fill="none" stroke="${accentHex}" stroke-opacity="0.35" stroke-width="4"/><g transform="translate(56,56) scale(1.3333)"><path d="M114 118 L84 100 L66 64 L74 44 M186 118 L216 100 L234 64 L226 44 M104 152 L64 150 L48 184 L40 206 M196 152 L236 150 L252 184 L260 206 M108 192 L68 214 L58 252 L68 274 M192 192 L232 214 L242 252 L232 274" fill="none" stroke="${accentHex}" stroke-width="5" stroke-linecap="round"/><path d="M150 88 C114 88 94 106 96 135 C100 145 123 150 150 150 C177 150 200 145 204 135 C206 106 186 88 150 88 Z" fill="#18181A" stroke="${accentHex}" stroke-width="3"/><path d="M141 88 C139 63 142 38 152 14 C155 14 156 16 155 21 C154 42 159 64 159 88 Z" fill="${lightHex}"/><path d="M97 144 C88 180 94 228 122 258 C134 270 144 274 150 274 C156 274 166 270 178 258 C206 228 212 180 203 144 C185 151 167 154 150 154 C133 154 115 151 97 144 Z" fill="${accentHex}" stroke="${lightHex}" stroke-width="2.5"/><path d="M150 162 L150 272" stroke="${darkHex}" stroke-width="3"/></g></svg>`;
+    const dataUrl = `data:image/svg+xml,${encodeURIComponent(svg)}`;
+
+    let iconLink = document.querySelector('link[rel="icon"]');
+    if (!iconLink) {
+        iconLink = document.createElement("link");
+        iconLink.rel = "icon";
+        document.head.appendChild(iconLink);
+    }
+    iconLink.type = "image/svg+xml";
+    iconLink.href = dataUrl;
+}
+
+function syncAppIconColor(accentHex, presetTheme, updateNativeLauncher) {
+
+    updateDynamicWebIcon(accentHex);
+
+    if (!updateNativeLauncher) return;
+
+    const nativeIconPlugin = window.Capacitor?.Plugins?.BeetloThemeIcon;
+    if (nativeIconPlugin) {
+        const targetPreset = presetTheme || findNearestPresetTheme(accentHex);
+        nativeIconPlugin.setLauncherTheme({ theme: targetPreset }).catch(() => {});
+    }
+}
+
 function applyTheme(theme, silent = false) {
 
-    const validThemes = [
-        "gold",
-        "white",
-        "purple",
-        "blue",
-        "green",
-        "pink",
-        "orange",
-        "neongold"
-    ];
+    const validThemes = Object.keys(THEME_PRESET_COLORS);
 
     if (!validThemes.includes(theme)) return;
 
@@ -421,6 +474,8 @@ function applyTheme(theme, silent = false) {
         );
 
     });
+
+    syncAppIconColor(THEME_PRESET_COLORS[theme], theme, !silent);
 
     if (!silent) {
         showToast(`Tema ${theme.toUpperCase()} activado.`);
@@ -464,6 +519,8 @@ function applyCustomTheme(color, silent = false) {
     document.querySelectorAll(".theme-option").forEach(button => {
         button.classList.remove("selected");
     });
+
+    syncAppIconColor(color, null, !silent);
 
     if (!silent) {
         showToast("Color personalizado aplicado.");
@@ -547,89 +604,180 @@ function initializeThemePanel() {
    07. WORKOUT REGISTRATION
 ===================================================== */
 
-function initializeWorkoutForm() {
+/* =====================================================
+   07. TRAINING CATALOG & DETAIL MODAL
+===================================================== */
 
-    const form = document.getElementById("workout-form");
+let activeEnvFilter = "all";
+let activeCategoryFilter = "all";
+let activeExercise = null;
 
-    form.addEventListener("submit", event => {
+function initializeTrainingCatalog() {
 
+    const envTabs = document.getElementById("env-filter-tabs");
+    const catChips = document.getElementById("category-filter-chips");
+    const searchInput = document.getElementById("exercise-search");
+    const modal = document.getElementById("exercise-modal");
+    const closeBtn = document.getElementById("close-exercise-modal");
+    const quickForm = document.getElementById("quick-log-form");
+
+    envTabs?.querySelectorAll(".env-tab").forEach(tab => {
+        tab.addEventListener("click", () => {
+            activeEnvFilter = tab.dataset.env || "all";
+            envTabs.querySelectorAll(".env-tab").forEach(t => t.classList.toggle("active", t === tab));
+            renderExerciseCatalog();
+        });
+    });
+
+    catChips?.querySelectorAll(".category-chip").forEach(chip => {
+        chip.addEventListener("click", () => {
+            activeCategoryFilter = chip.dataset.category || "all";
+            catChips.querySelectorAll(".category-chip").forEach(c => c.classList.toggle("active", c === chip));
+            renderExerciseCatalog();
+        });
+    });
+
+    searchInput?.addEventListener("input", () => {
+        renderExerciseCatalog();
+    });
+
+    closeBtn?.addEventListener("click", () => modal?.classList.remove("open"));
+    modal?.addEventListener("click", event => {
+        if (event.target === modal) modal.classList.remove("open");
+    });
+
+    quickForm?.addEventListener("submit", event => {
         event.preventDefault();
+        if (!activeExercise) return;
 
-        const exercise = document.getElementById("exercise-name").value;
-
-        const sets = Number(
-            document.getElementById("exercise-sets").value
-        );
-
-        const reps = Number(
-            document.getElementById("exercise-reps").value
-        );
-
-        const duration = Number(
-            document.getElementById("exercise-duration").value || 0
-        );
-
-        const date = document.getElementById("exercise-date").value;
-
-        const notes = document
-            .getElementById("exercise-notes")
-            .value.trim();
-
-        if (!exercise || !date || sets < 1 || reps < 0 || duration < 0) {
-
-            showToast("Completa correctamente los datos.");
+        const sets = Number(document.getElementById("quick-sets").value);
+        const reps = Number(document.getElementById("quick-reps").value);
+        if (sets < 1 || reps < 0) {
+            showToast("Revisa series y repeticiones.");
             return;
-
         }
 
         const record = {
-
             id: generateId(),
-
-            exercise,
+            exercise: activeExercise.name,
             sets,
             reps,
-            duration,
-            date,
-            notes,
-
+            duration: 0,
+            date: localDateString(),
+            notes: `${activeExercise.env === "gym" ? "Gym" : "Casa"} · ${activeExercise.categoryLabel}`,
             createdAt: new Date().toISOString()
-
         };
 
         workouts.unshift(record);
-
         saveWorkouts();
 
-        // Reward XP for each recorded exercise
         const previousLevel = Math.floor(totalXP / 100) + 1;
         totalXP += 10;
         const newLevel = Math.floor(totalXP / 100) + 1;
-
         saveXP();
 
-        form.reset();
-
-        document.getElementById("exercise-sets").value = 3;
-        document.getElementById("exercise-reps").value = 10;
-        document.getElementById("exercise-date").value =
-            localDateString();
-
         renderEverything();
-
-        showToast("¡Entrenamiento registrado! +10 XP 🪲");
+        modal?.classList.remove("open");
+        showToast(`¡${activeExercise.name} registrado! +10 XP 🪲`);
 
         if (newLevel > previousLevel) {
             notifyLevelUp(newLevel);
         }
-
     });
 
+    renderExerciseCatalog();
+}
+
+function renderExerciseCatalog() {
+
+    const grid = document.getElementById("exercise-catalog-grid");
+    const countLabel = document.getElementById("exercise-catalog-count");
+    if (!grid || typeof EXERCISE_CATALOG === "undefined") return;
+
+    const query = (document.getElementById("exercise-search")?.value || "").trim().toLowerCase();
+
+    const filtered = EXERCISE_CATALOG.filter(item => {
+        const matchesEnv = activeEnvFilter === "all" || item.env === activeEnvFilter;
+        const matchesCat = activeCategoryFilter === "all" || item.category === activeCategoryFilter;
+        const matchesSearch = !query ||
+            item.name.toLowerCase().includes(query) ||
+            item.muscles.toLowerCase().includes(query) ||
+            item.categoryLabel.toLowerCase().includes(query);
+        return matchesEnv && matchesCat && matchesSearch;
+    });
+
+    if (countLabel) {
+        countLabel.textContent = `${filtered.length} ${filtered.length === 1 ? "ejercicio" : "ejercicios"}`;
+    }
+
+    if (filtered.length === 0) {
+        grid.innerHTML = `
+            <div class="empty-state" style="grid-column: 1 / -1;">
+                <span>✦</span>
+                <p>No encontramos ejercicios con ese filtro.</p>
+                <small>Prueba otra categoría o limpia la búsqueda.</small>
+            </div>
+        `;
+        return;
+    }
+
+    grid.innerHTML = filtered.map(item => `
+        <button type="button" class="exercise-card" data-exercise-id="${escapeHTML(item.id)}">
+            <div class="exercise-card-media">
+                <span class="exercise-env-badge">${item.env === "gym" ? "Gym" : "Casa"}</span>
+                <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}" loading="lazy">
+            </div>
+            <div class="exercise-card-body">
+                <strong>${escapeHTML(item.name)}</strong>
+                <small>${escapeHTML(item.muscles)}</small>
+                <div class="exercise-card-footer">
+                    <span>${escapeHTML(item.categoryLabel)}</span>
+                    <span>Ver técnica →</span>
+                </div>
+            </div>
+        </button>
+    `).join("");
+
+    grid.querySelectorAll(".exercise-card").forEach(card => {
+        card.addEventListener("click", () => {
+            const found = EXERCISE_CATALOG.find(e => e.id === card.dataset.exerciseId);
+            if (!found) return;
+            card.classList.add("tapped");
+            setTimeout(() => {
+                card.classList.remove("tapped");
+                openExerciseModal(found);
+            }, 130);
+        });
+    });
+}
+
+function openExerciseModal(item) {
+
+    activeExercise = item;
+    const modal = document.getElementById("exercise-modal");
+    if (!modal) return;
+
+    const img = document.getElementById("exercise-modal-img");
+    img.src = item.image;
+    img.alt = item.name;
+
+    document.getElementById("exercise-modal-env").textContent = item.env === "gym" ? "Gym" : "Casa";
+    document.getElementById("exercise-modal-cat").textContent = item.categoryLabel;
+    document.getElementById("exercise-modal-title").textContent = item.name;
+    document.getElementById("exercise-modal-muscles").textContent = `Músculos: ${item.muscles}`;
+    document.getElementById("exercise-modal-level").textContent = item.level;
+    document.getElementById("exercise-modal-rec").textContent = item.recommended;
+    document.getElementById("exercise-modal-steps").innerHTML = item.steps.map(s => `<li>${escapeHTML(s)}</li>`).join("");
+    document.getElementById("exercise-modal-tip").textContent = item.tip;
+    document.getElementById("quick-sets").value = item.defaultSets;
+    document.getElementById("quick-reps").value = item.defaultReps;
+
+    modal.classList.add("open");
 }
 
 
 /* =====================================================
-   08. HISTORY
+   08. HISTORY & EDITING
 ===================================================== */
 
 function renderHistory() {
@@ -656,13 +804,19 @@ function renderHistory() {
     }
 
     container.innerHTML = workouts
-        .map(createActivityHTML)
+        .map(item => createActivityHTML(item, true))
         .join("");
+
+    container.querySelectorAll(".activity-edit-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            openHistoryEditModal(btn.dataset.workoutId);
+        });
+    });
 
 }
 
 
-function createActivityHTML(item) {
+function createActivityHTML(item, allowEdit = false) {
 
     const total = Number(item.sets) * Number(item.reps);
 
@@ -696,9 +850,88 @@ function createActivityHTML(item) {
                 <small>repeticiones</small>
             </div>
 
+            ${allowEdit ? `
+                <button type="button" class="activity-edit-btn" data-workout-id="${escapeHTML(item.id)}" aria-label="Editar registro" title="Editar registro">
+                    ✎
+                </button>
+            ` : ""}
+
         </article>
     `;
 
+}
+
+function initializeHistoryEditModal() {
+
+    const modal = document.getElementById("history-edit-modal");
+    const closeBtn = document.getElementById("close-history-edit-modal");
+    const form = document.getElementById("history-edit-form");
+    const deleteBtn = document.getElementById("delete-workout-btn");
+
+    closeBtn?.addEventListener("click", () => modal?.classList.remove("open"));
+    modal?.addEventListener("click", event => {
+        if (event.target === modal) modal.classList.remove("open");
+    });
+
+    form?.addEventListener("submit", event => {
+        event.preventDefault();
+        const id = document.getElementById("edit-workout-id").value;
+        const idx = workouts.findIndex(w => w.id === id);
+        if (idx === -1) return;
+
+        const exercise = document.getElementById("edit-workout-exercise").value.trim();
+        const sets = Number(document.getElementById("edit-workout-sets").value);
+        const reps = Number(document.getElementById("edit-workout-reps").value);
+        const duration = Number(document.getElementById("edit-workout-duration").value || 0);
+        const date = document.getElementById("edit-workout-date").value;
+        const notes = document.getElementById("edit-workout-notes").value.trim();
+
+        if (!exercise || !date || sets < 1 || reps < 0 || duration < 0) {
+            showToast("Revisa los datos del registro.");
+            return;
+        }
+
+        workouts[idx] = {
+            ...workouts[idx],
+            exercise,
+            sets,
+            reps,
+            duration,
+            date,
+            notes
+        };
+
+        saveWorkouts();
+        renderEverything();
+        modal?.classList.remove("open");
+        showToast("Registro actualizado.");
+    });
+
+    deleteBtn?.addEventListener("click", () => {
+        const id = document.getElementById("edit-workout-id").value;
+        workouts = workouts.filter(w => w.id !== id);
+        saveWorkouts();
+        renderEverything();
+        modal?.classList.remove("open");
+        showToast("Registro eliminado.");
+    });
+}
+
+function openHistoryEditModal(id) {
+
+    const item = workouts.find(w => w.id === id);
+    const modal = document.getElementById("history-edit-modal");
+    if (!item || !modal) return;
+
+    document.getElementById("edit-workout-id").value = item.id;
+    document.getElementById("edit-workout-exercise").value = item.exercise;
+    document.getElementById("edit-workout-sets").value = item.sets;
+    document.getElementById("edit-workout-reps").value = item.reps;
+    document.getElementById("edit-workout-duration").value = item.duration || 0;
+    document.getElementById("edit-workout-date").value = item.date || localDateString();
+    document.getElementById("edit-workout-notes").value = item.notes || "";
+
+    modal.classList.add("open");
 }
 
 
@@ -897,8 +1130,55 @@ function getLevelName(level) {
 
 
 /* =====================================================
-   12. PROFILE
+   12. PROFILE, LOCK & IMC (BMI)
 ===================================================== */
+
+function renderBMI() {
+
+    if (!profile) return;
+
+    const weight = Number(profile.weight);
+    const heightM = Number(profile.height) / 100;
+    const valueEl = document.getElementById("bmi-value");
+    const catEl = document.getElementById("bmi-category");
+    const summaryEl = document.getElementById("bmi-summary");
+    const markerEl = document.getElementById("bmi-marker");
+
+    if (!valueEl || !catEl || !summaryEl || !markerEl || heightM <= 0 || weight <= 0) return;
+
+    const bmi = weight / (heightM * heightM);
+    const rounded = bmi.toFixed(1);
+
+    let category = "Peso normal";
+    if (bmi < 18.5) category = "Bajo peso";
+    else if (bmi < 25) category = "Peso normal";
+    else if (bmi < 30) category = "Sobrepeso";
+    else category = "Obesidad";
+
+    valueEl.textContent = rounded;
+    catEl.textContent = category;
+    summaryEl.textContent = `Calculado con ${weight} kg y ${profile.height} cm.`;
+
+    const clamped = Math.max(15, Math.min(35, bmi));
+    const percent = ((clamped - 15) / 20) * 100;
+    markerEl.style.left = `${percent}%`;
+}
+
+function setProfileLocked(locked) {
+
+    const form = document.getElementById("profile-form");
+    const editBtn = document.getElementById("edit-profile-btn");
+    const actions = document.getElementById("profile-edit-actions");
+    if (!form) return;
+
+    form.classList.toggle("profile-locked", locked);
+    form.querySelectorAll("input, select").forEach(el => {
+        el.disabled = locked;
+    });
+
+    if (actions) actions.hidden = locked;
+    if (editBtn) editBtn.classList.toggle("editing", !locked);
+}
 
 function fillProfileForm() {
 
@@ -922,37 +1202,55 @@ function fillProfileForm() {
     document.getElementById("profile-level").value =
         profile.level;
 
+    renderBMI();
+    setProfileLocked(true);
+
 }
 
 
 function initializeProfileForm() {
 
     const form = document.getElementById("profile-form");
+    const editBtn = document.getElementById("edit-profile-btn");
+    const cancelBtn = document.getElementById("cancel-profile-edit-btn");
+
+    editBtn?.addEventListener("click", () => {
+        const isLocked = form.classList.contains("profile-locked");
+        if (isLocked) {
+            setProfileLocked(false);
+            document.getElementById("profile-name")?.focus();
+        } else {
+            fillProfileForm();
+        }
+    });
+
+    cancelBtn?.addEventListener("click", () => {
+        fillProfileForm();
+    });
 
     form.addEventListener("submit", event => {
 
         event.preventDefault();
 
+        const name = document.getElementById("profile-name").value.trim();
+        const weight = Number(document.getElementById("profile-weight").value);
+        const height = Number(document.getElementById("profile-height").value);
+        const age = Number(document.getElementById("profile-age").value);
+
+        if (!name || weight <= 0 || height <= 0 || age <= 0) {
+            showToast("Revisa los datos de tu perfil.");
+            return;
+        }
+
         profile = {
 
             ...profile,
 
-            name: document.getElementById("profile-name").value.trim(),
-
-            weight: Number(
-                document.getElementById("profile-weight").value
-            ),
-
-            height: Number(
-                document.getElementById("profile-height").value
-            ),
-
-            age: Number(
-                document.getElementById("profile-age").value
-            ),
-
+            name,
+            weight,
+            height,
+            age,
             goal: document.getElementById("profile-goal").value,
-
             level: document.getElementById("profile-level").value
 
         };
@@ -960,6 +1258,8 @@ function initializeProfileForm() {
         saveProfile();
 
         showApplication();
+        renderBMI();
+        setProfileLocked(true);
 
         showToast("Tu perfil ha sido actualizado.");
 
@@ -992,27 +1292,10 @@ function renderEverything() {
 
 
 /* =====================================================
-   14. PWA & MOBILE INSTALLATION
+   14. OFFLINE SERVICE WORKER
 ===================================================== */
 
-let deferredInstallPrompt = null;
-
-function isStandaloneApp() {
-
-    return Boolean(
-        window.matchMedia("(display-mode: standalone)").matches ||
-        window.navigator.standalone === true ||
-        window.Capacitor?.isNativePlatform?.()
-    );
-}
-
 function initializePWA() {
-
-    const topbarInstallBtn = document.getElementById("install-app-btn");
-    const profileInstallBtn = document.getElementById("profile-install-btn");
-    const installStatus = document.getElementById("app-install-status");
-    const installModal = document.getElementById("install-modal");
-    const closeInstallModal = document.getElementById("close-install-modal");
 
     if (
         "serviceWorker" in navigator &&
@@ -1022,77 +1305,6 @@ function initializePWA() {
             // Service worker registration skipped in unsupported environments
         });
     }
-
-    const updateInstallUI = () => {
-
-        if (isStandaloneApp()) {
-            if (topbarInstallBtn) topbarInstallBtn.hidden = true;
-            if (profileInstallBtn) profileInstallBtn.hidden = true;
-            if (installStatus) {
-                installStatus.textContent =
-                    "BEETLO ya está ejecutándose como aplicación instalada en tu teléfono.";
-            }
-            return;
-        }
-
-        const isMobileViewport = window.matchMedia("(max-width: 900px)").matches;
-        if (topbarInstallBtn) {
-            topbarInstallBtn.hidden = !(deferredInstallPrompt || isMobileViewport);
-        }
-    };
-
-    const triggerInstall = async () => {
-
-        if (deferredInstallPrompt) {
-            deferredInstallPrompt.prompt();
-            const choice = await deferredInstallPrompt.userChoice;
-            deferredInstallPrompt = null;
-            updateInstallUI();
-
-            if (choice.outcome === "accepted") {
-                showToast("Instalando BEETLO en tu dispositivo.");
-            }
-            return;
-        }
-
-        if (installModal) {
-            installModal.classList.add("open");
-        }
-    };
-
-    window.addEventListener("beforeinstallprompt", event => {
-        event.preventDefault();
-        deferredInstallPrompt = event;
-        updateInstallUI();
-    });
-
-    window.addEventListener("appinstalled", () => {
-        deferredInstallPrompt = null;
-        updateInstallUI();
-        showToast("BEETLO instalada en tu dispositivo.");
-    });
-
-    if (topbarInstallBtn) {
-        topbarInstallBtn.addEventListener("click", triggerInstall);
-    }
-
-    if (profileInstallBtn) {
-        profileInstallBtn.addEventListener("click", triggerInstall);
-    }
-
-    if (closeInstallModal && installModal) {
-        closeInstallModal.addEventListener("click", () => {
-            installModal.classList.remove("open");
-        });
-
-        installModal.addEventListener("click", event => {
-            if (event.target === installModal) {
-                installModal.classList.remove("open");
-            }
-        });
-    }
-
-    updateInstallUI();
 }
 
 
