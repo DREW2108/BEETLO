@@ -1,499 +1,1902 @@
 const EXERCISE_CATALOG = [
-    // === CASA ===
     {
-        id: "flexiones",
-        name: "Flexiones",
-        env: "casa",
-        category: "pecho",
-        categoryLabel: "Pecho",
-        muscles: "Pectoral mayor, tríceps y deltoides anterior",
-        level: "Principiante",
-        recommended: "3 × 12 reps",
-        defaultSets: 3,
-        defaultReps: 12,
-        image: "assets/exercises/flexiones.webp",
-        steps: [
-            "Coloca las manos ligeramente más anchas que los hombros y alinea cabeza, espalda y talones.",
-            "Desciende flexionando los codos a unos 45° respecto al torso hasta acercar el pecho al suelo.",
-            "Empuja el suelo con firmeza hasta extender los brazos sin bloquear bruscamente los codos."
+        "id": "casa-pushups",
+        "name": "Pushups",
+        "env": "casa",
+        "category": "pecho",
+        "categoryLabel": "Pecho",
+        "muscles": "Pectoral, Deltoides, Tríceps",
+        "level": "Principiante",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/casa-pushups.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Pushups alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en pectoral, deltoides, tríceps."
         ],
-        tip: "Mantén el abdomen y los glúteos contraídos durante todo el recorrido para evitar que la cadera caiga."
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
     },
     {
-        id: "flexiones-cerradas",
-        name: "Flexiones cerradas",
-        env: "casa",
-        category: "pecho",
-        categoryLabel: "Pecho",
-        muscles: "Tríceps, pectoral interno y hombros",
-        level: "Intermedio",
-        recommended: "3 × 10 reps",
-        defaultSets: 3,
-        defaultReps: 10,
-        image: "assets/exercises/flexiones-cerradas.webp",
-        steps: [
-            "Adopta posición de plancha alta con las manos juntas debajo del pecho.",
-            "Baja de forma controlada manteniendo los codos pegados a los costados.",
-            "Empuja hacia arriba concentrando la fuerza en los tríceps y el centro del pecho."
+        "id": "casa-isometric-wipers",
+        "name": "Isometric Wipers",
+        "env": "casa",
+        "category": "pecho",
+        "categoryLabel": "Pecho",
+        "muscles": "Pectoral, Abdominales, Deltoides",
+        "level": "Principiante",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/casa-isometric-wipers.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Isometric Wipers alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en pectoral, abdominales, deltoides."
         ],
-        tip: "Si sientes presión en las muñecas, gira ligeramente los dedos hacia afuera."
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
     },
     {
-        id: "fondos-banco",
-        name: "Fondos en banco",
-        env: "casa",
-        category: "brazos",
-        categoryLabel: "Brazos",
-        muscles: "Tríceps y deltoides anterior",
-        level: "Principiante",
-        recommended: "3 × 12 reps",
-        defaultSets: 3,
-        defaultReps: 12,
-        image: "assets/exercises/fondos-banco.webp",
-        steps: [
-            "Apoya las palmas en el borde de una silla o banco firme con los dedos mirando al frente.",
-            "Desciende deslizando la espalda cerca del banco hasta formar un ángulo de 90° en los codos.",
-            "Extiende los brazos regresando a la posición inicial."
+        "id": "casa-push-up-wide",
+        "name": "Push-Up Wide",
+        "env": "casa",
+        "category": "pecho",
+        "categoryLabel": "Pecho",
+        "muscles": "Pectoral, Abdominales, Deltoides",
+        "level": "Principiante",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/casa-push-up-wide.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Push-Up Wide alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en pectoral, abdominales, deltoides."
         ],
-        tip: "Mantén los hombros abajo y lejos de las orejas para proteger la articulación."
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
     },
     {
-        id: "dominadas",
-        name: "Dominadas",
-        env: "casa",
-        category: "espalda",
-        categoryLabel: "Espalda",
-        muscles: "Dorsal ancho, romboides y bíceps",
-        level: "Avanzado",
-        recommended: "4 × 8 reps",
-        defaultSets: 4,
-        defaultReps: 8,
-        image: "assets/exercises/dominadas.webp",
-        steps: [
-            "Sujeta la barra con agarre prono un poco más ancho que tus hombros.",
-            "Inicia retrayendo las escápulas y tira hasta llevar la barbilla por encima de la barra.",
-            "Desciende de forma lenta hasta extender los brazos por completo."
+        "id": "casa-clock-push-up",
+        "name": "Clock Push-Up",
+        "env": "casa",
+        "category": "pecho",
+        "categoryLabel": "Pecho",
+        "muscles": "Pectoral, Deltoides, Tríceps",
+        "level": "Intermedio",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/casa-clock-push-up.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Clock Push-Up alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en pectoral, deltoides, tríceps."
         ],
-        tip: "Evita balancear las piernas; controla el descenso durante 2 segundos."
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
     },
     {
-        id: "sentadillas",
-        name: "Sentadillas",
-        env: "casa",
-        category: "piernas",
-        categoryLabel: "Piernas",
-        muscles: "Cuádriceps, glúteos e isquiotibiales",
-        level: "Principiante",
-        recommended: "4 × 15 reps",
-        defaultSets: 4,
-        defaultReps: 15,
-        image: "assets/exercises/sentadillas.webp",
-        steps: [
-            "Coloca los pies al ancho de los hombros con las puntas ligeramente hacia afuera.",
-            "Lleva la cadera hacia atrás y abajo como si te sentaras hasta que los muslos queden paralelos al suelo.",
-            "Empuja con toda la planta del pie para volver arriba."
+        "id": "casa-single-arm-push-up",
+        "name": "Single-Arm Push-Up",
+        "env": "casa",
+        "category": "pecho",
+        "categoryLabel": "Pecho",
+        "muscles": "Pectoral, Deltoides, Tríceps",
+        "level": "Intermedio",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/casa-single-arm-push-up.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Single-Arm Push-Up alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en pectoral, deltoides, tríceps."
         ],
-        tip: "Alinea las rodillas con la dirección de los pies y mantén el pecho erguido."
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
     },
     {
-        id: "zancadas",
-        name: "Zancadas",
-        env: "casa",
-        category: "piernas",
-        categoryLabel: "Piernas",
-        muscles: "Cuádriceps, glúteo mayor y estabilizadores",
-        level: "Principiante",
-        recommended: "3 × 12 reps",
-        defaultSets: 3,
-        defaultReps: 12,
-        image: "assets/exercises/zancadas.webp",
-        steps: [
-            "Da un paso largo hacia adelante manteniendo el torso recto.",
-            "Flexiona ambas rodillas hasta formar ángulos cercanos a 90° sin golpear el suelo con la rodilla trasera.",
-            "Empuja con el talón delantero para regresar y alterna de pierna."
+        "id": "casa-incline-push-up",
+        "name": "Incline Push-Up",
+        "env": "casa",
+        "category": "pecho",
+        "categoryLabel": "Pecho",
+        "muscles": "Pectoral, Deltoides, Tríceps",
+        "level": "Principiante",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/casa-incline-push-up.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Incline Push-Up alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en pectoral, deltoides, tríceps."
         ],
-        tip: "Evita que la rodilla delantera se desplace hacia adentro."
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
     },
     {
-        id: "pantorrilla",
-        name: "Elevaciones de pantorrilla",
-        env: "casa",
-        category: "piernas",
-        categoryLabel: "Piernas",
-        muscles: "Gemelos (gastrocnemio) y sóleo",
-        level: "Principiante",
-        recommended: "4 × 20 reps",
-        defaultSets: 4,
-        defaultReps: 20,
-        image: "assets/exercises/pantorrilla.webp",
-        steps: [
-            "Ponte de pie con los pies separados al ancho de la cadera.",
-            "Elévate sobre las puntas de los pies lo más alto posible.",
-            "Sostén un segundo arriba y baja lentamente sin rebotar."
+        "id": "casa-decline-push-up",
+        "name": "Decline Push-Up",
+        "env": "casa",
+        "category": "pecho",
+        "categoryLabel": "Pecho",
+        "muscles": "Pectoral, Deltoides, Tríceps",
+        "level": "Principiante",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/casa-decline-push-up.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Decline Push-Up alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en pectoral, deltoides, tríceps."
         ],
-        tip: "Puedes usar un escalón para aumentar el rango de estiramiento."
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
     },
     {
-        id: "puente-gluteos",
-        name: "Puente de glúteos",
-        env: "casa",
-        category: "piernas",
-        categoryLabel: "Piernas",
-        muscles: "Glúteo mayor, isquiotibiales y zona lumbar",
-        level: "Principiante",
-        recommended: "3 × 15 reps",
-        defaultSets: 3,
-        defaultReps: 15,
-        image: "assets/exercises/puente-gluteos.webp",
-        steps: [
-            "Acuéstate boca arriba con las rodillas flexionadas y los pies apoyados cerca de los glúteos.",
-            "Empuja desde los talones elevando la cadera hasta alinear rodillas, cadera y hombros.",
-            "Contrae los glúteos 1 segundo arriba y desciende con control."
+        "id": "casa-pullups",
+        "name": "Pullups",
+        "env": "casa",
+        "category": "espalda",
+        "categoryLabel": "Espalda",
+        "muscles": "Dorsales, Bíceps, Espalda media",
+        "level": "Principiante",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/casa-pullups.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Pullups alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en dorsales, bíceps, espalda media."
         ],
-        tip: "No hiperextiendas la espalda baja; el impulso nace de los glúteos."
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
     },
     {
-        id: "abdominales",
-        name: "Abdominales",
-        env: "casa",
-        category: "abdomen",
-        categoryLabel: "Abdomen",
-        muscles: "Recto abdominal",
-        level: "Principiante",
-        recommended: "3 × 20 reps",
-        defaultSets: 3,
-        defaultReps: 20,
-        image: "assets/exercises/abdominales.webp",
-        steps: [
-            "Acuéstate boca arriba con las rodillas dobladas y las manos junto a las sienes.",
-            "Eleva los hombros despegando los omóplatos del suelo mientras exhalas.",
-            "Desciende lentamente manteniendo tensión en el abdomen."
+        "id": "casa-chin-up",
+        "name": "Chin-Up",
+        "env": "casa",
+        "category": "espalda",
+        "categoryLabel": "Espalda",
+        "muscles": "Dorsales, Bíceps, Antebrazos",
+        "level": "Principiante",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/casa-chin-up.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Chin-Up alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en dorsales, bíceps, antebrazos."
         ],
-        tip: "No tires del cuello con las manos; dirige la mirada hacia arriba."
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
     },
     {
-        id: "plancha",
-        name: "Plancha",
-        env: "casa",
-        category: "abdomen",
-        categoryLabel: "Abdomen",
-        muscles: "Core completo, transverso abdominal y hombros",
-        level: "Principiante",
-        recommended: "3 × 45 seg",
-        defaultSets: 3,
-        defaultReps: 45,
-        image: "assets/exercises/plancha.webp",
-        steps: [
-            "Apoya los antebrazos debajo de los hombros y extiende las piernas atrás.",
-            "Forma una línea recta desde la cabeza hasta los talones.",
-            "Sostén la posición respirando de forma constante y apretando abdomen y glúteos."
+        "id": "casa-v-bar-pullup",
+        "name": "V-Bar Pullup",
+        "env": "casa",
+        "category": "espalda",
+        "categoryLabel": "Espalda",
+        "muscles": "Dorsales, Bíceps, Espalda media",
+        "level": "Principiante",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/casa-v-bar-pullup.webp",
+        "steps": [
+            "Adopta la postura inicial estable para V-Bar Pullup alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en dorsales, bíceps, espalda media."
         ],
-        tip: "Si la zona lumbar se arquea, detén la serie y descansa."
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
     },
     {
-        id: "elevaciones-piernas",
-        name: "Elevaciones de piernas",
-        env: "casa",
-        category: "abdomen",
-        categoryLabel: "Abdomen",
-        muscles: "Abdomen inferior y flexores de cadera",
-        level: "Intermedio",
-        recommended: "3 × 12 reps",
-        defaultSets: 3,
-        defaultReps: 12,
-        image: "assets/exercises/elevaciones-piernas.webp",
-        steps: [
-            "Acuéstate boca arriba con las piernas estiradas y las manos debajo o junto a la cadera.",
-            "Eleva ambas piernas juntas hasta formar unos 70°–90° con el suelo.",
-            "Baja lentamente sin dejar que la espalda baja se despegue del piso."
+        "id": "casa-wide-grip-rear-pull-up",
+        "name": "Wide-Grip Rear Pull-Up",
+        "env": "casa",
+        "category": "espalda",
+        "categoryLabel": "Espalda",
+        "muscles": "Dorsales, Bíceps, Espalda media",
+        "level": "Intermedio",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/casa-wide-grip-rear-pull-up.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Wide-Grip Rear Pull-Up alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en dorsales, bíceps, espalda media."
         ],
-        tip: "Mantén la zona lumbar pegada a la colchoneta en todo momento."
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
     },
     {
-        id: "mountain-climbers",
-        name: "Mountain Climbers",
-        env: "casa",
-        category: "cardio",
-        categoryLabel: "Cardio",
-        muscles: "Core, hombros, cuádriceps y sistema cardiovascular",
-        level: "Intermedio",
-        recommended: "3 × 30 reps",
-        defaultSets: 3,
-        defaultReps: 30,
-        image: "assets/exercises/mountain-climbers.webp",
-        steps: [
-            "Colócate en posición de plancha alta con brazos firmes.",
-            "Lleva una rodilla rápidamente hacia el pecho y cámbiala por la otra de forma alternada.",
-            "Mantén un ritmo continuo sin elevar demasiado la cadera."
+        "id": "casa-hyperextensions-with-no-hyperextension-bench",
+        "name": "Hyperextensions With No Hyperextension Bench",
+        "env": "casa",
+        "category": "espalda",
+        "categoryLabel": "Espalda",
+        "muscles": "Zona lumbar, Glúteos, Isquiotibiales",
+        "level": "Intermedio",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/casa-hyperextensions-with-no-hyperextension-bench.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Hyperextensions With No Hyperextension Bench alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en zona lumbar, glúteos, isquiotibiales."
         ],
-        tip: "Aterriza suave sobre la punta de los pies y mantén las manos debajo de los hombros."
-    },
-
-    // === GYM ===
-    {
-        id: "press-banca",
-        name: "Press de banca",
-        env: "gym",
-        category: "pecho",
-        categoryLabel: "Pecho",
-        muscles: "Pectoral mayor, deltoides anterior y tríceps",
-        level: "Intermedio",
-        recommended: "4 × 8 reps",
-        defaultSets: 4,
-        defaultReps: 8,
-        image: "assets/exercises/press-banca.webp",
-        steps: [
-            "Acuéstate en el banco plano con los pies firmes en el suelo y retracción escapular.",
-            "Desciende la barra de forma controlada hasta rozar la parte media/baja del pecho.",
-            "Empuja la barra en línea ligeramente diagonal hacia arriba hasta extender los brazos."
-        ],
-        tip: "Mantén los codos a 45°–60° del torso, nunca completamente abiertos a 90°."
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
     },
     {
-        id: "press-inclinado",
-        name: "Press inclinado con mancuernas",
-        env: "gym",
-        category: "pecho",
-        categoryLabel: "Pecho",
-        muscles: "Pectoral superior, hombros y tríceps",
-        level: "Intermedio",
-        recommended: "4 × 10 reps",
-        defaultSets: 4,
-        defaultReps: 10,
-        image: "assets/exercises/press-inclinado.webp",
-        steps: [
-            "Ajusta el banco entre 30° y 45° de inclinación.",
-            "Baja las mancuernas a los lados del pecho superior sintiendo el estiramiento.",
-            "Empuja hacia arriba acercando suavemente las mancuernas sin chocarlas."
+        "id": "casa-scapular-pull-up",
+        "name": "Scapular Pull-Up",
+        "env": "casa",
+        "category": "espalda",
+        "categoryLabel": "Espalda",
+        "muscles": "Trapecio, Dorsales, Espalda media",
+        "level": "Principiante",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/casa-scapular-pull-up.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Scapular Pull-Up alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en trapecio, dorsales, espalda media."
         ],
-        tip: "Evita inclinar el banco más de 45° para que no domine demasiado el hombro."
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
     },
     {
-        id: "aperturas",
-        name: "Aperturas con mancuernas",
-        env: "gym",
-        category: "pecho",
-        categoryLabel: "Pecho",
-        muscles: "Pectoral mayor (aislamiento)",
-        level: "Intermedio",
-        recommended: "3 × 12 reps",
-        defaultSets: 3,
-        defaultReps: 12,
-        image: "assets/exercises/aperturas.webp",
-        steps: [
-            "Acuéstate en banco plano sosteniendo las mancuernas arriba con codos semiflexionados.",
-            "Abre los brazos en arco amplio hasta sentir un estiramiento cómodo en el pecho.",
-            "Cierra los brazos abrazando el aire hasta juntar las mancuernas arriba."
+        "id": "casa-atlas-stone-trainer",
+        "name": "Atlas Stone Trainer",
+        "env": "casa",
+        "category": "espalda",
+        "categoryLabel": "Espalda",
+        "muscles": "Zona lumbar, Bíceps, Antebrazos",
+        "level": "Intermedio",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/casa-atlas-stone-trainer.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Atlas Stone Trainer alineando la espalda y activando el core.",
+            "Ejecuta el movimiento con control muscular evitando impulsos bruscos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión."
         ],
-        tip: "Usa un peso moderado y mantén el ángulo del codo constante."
+        "tip": "Controla la bajada durante 2 segundos para maximizar el estímulo muscular."
     },
     {
-        id: "jalon-pecho",
-        name: "Jalón al pecho",
-        env: "gym",
-        category: "espalda",
-        categoryLabel: "Espalda",
-        muscles: "Dorsal ancho, redondo mayor y bíceps",
-        level: "Principiante",
-        recommended: "4 × 10 reps",
-        defaultSets: 4,
-        defaultReps: 10,
-        image: "assets/exercises/jalon-pecho.webp",
-        steps: [
-            "Siéntate fijando los muslos bajo las almohadillas y toma la barra más ancha que tus hombros.",
-            "Tira de la barra hacia la parte superior del pecho llevando los codos hacia abajo.",
-            "Sube controlando el peso hasta estirar por completo la espalda."
+        "id": "casa-flutter-kicks",
+        "name": "Flutter Kicks",
+        "env": "casa",
+        "category": "piernas",
+        "categoryLabel": "Piernas",
+        "muscles": "Glúteos, Isquiotibiales",
+        "level": "Principiante",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/casa-flutter-kicks.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Flutter Kicks alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en glúteos, isquiotibiales."
         ],
-        tip: "Piensa en bajar los codos hacia tu cintura en lugar de jalar solo con las manos."
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
     },
     {
-        id: "remo-barra",
-        name: "Remo con barra",
-        env: "gym",
-        category: "espalda",
-        categoryLabel: "Espalda",
-        muscles: "Dorsal, romboides, trapecio medio y bíceps",
-        level: "Intermedio",
-        recommended: "4 × 8 reps",
-        defaultSets: 4,
-        defaultReps: 8,
-        image: "assets/exercises/remo-barra.webp",
-        steps: [
-            "Inclina el torso unos 45° manteniendo la espalda neutra y rodillas semiflexionadas.",
-            "Tira de la barra hacia el ombligo juntando las escápulas al final del tirón.",
-            "Desciende la barra de manera controlada sin redondear la espalda."
+        "id": "casa-butt-lift-bridge",
+        "name": "Butt Lift (Bridge)",
+        "env": "casa",
+        "category": "piernas",
+        "categoryLabel": "Piernas",
+        "muscles": "Glúteos, Isquiotibiales",
+        "level": "Principiante",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/casa-butt-lift-bridge.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Butt Lift (Bridge) alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en glúteos, isquiotibiales."
         ],
-        tip: "Mantén el abdomen firme para proteger la zona lumbar."
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
     },
     {
-        id: "peso-muerto",
-        name: "Peso muerto",
-        env: "gym",
-        category: "espalda",
-        categoryLabel: "Espalda",
-        muscles: "Cadena posterior: glúteos, isquios y erectores espinales",
-        level: "Avanzado",
-        recommended: "4 × 6 reps",
-        defaultSets: 4,
-        defaultReps: 6,
-        image: "assets/exercises/peso-muerto.webp",
-        steps: [
-            "Coloca los pies al ancho de cadera con la barra sobre la mitad del pie.",
-            "Toma la barra, saca el pecho, activa el dorsal y empuja el suelo con las piernas.",
-            "Extiende caderas y rodillas al mismo tiempo y baja deslizando la barra cerca del cuerpo."
+        "id": "casa-freehand-jump-squat",
+        "name": "Freehand Jump Squat",
+        "env": "casa",
+        "category": "piernas",
+        "categoryLabel": "Piernas",
+        "muscles": "Cuádriceps, Gemelos, Glúteos",
+        "level": "Intermedio",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/casa-freehand-jump-squat.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Freehand Jump Squat alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en cuádriceps, gemelos, glúteos."
         ],
-        tip: "Nunca des tirones con la espalda redondeada; tensa la barra antes de despegar."
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
     },
     {
-        id: "sentadilla-barra",
-        name: "Sentadilla con barra",
-        env: "gym",
-        category: "piernas",
-        categoryLabel: "Piernas",
-        muscles: "Cuádriceps, glúteos y core",
-        level: "Intermedio",
-        recommended: "4 × 8 reps",
-        defaultSets: 4,
-        defaultReps: 8,
-        image: "assets/exercises/sentadilla-barra.webp",
-        steps: [
-            "Apoya la barra sobre los trapecios superiores y da dos pasos atrás del rack.",
-            "Inhala profundo, bloquea el abdomen y baja flexionando cadera y rodillas.",
-            "Sube empujando el suelo con fuerza manteniendo la espalda estable."
+        "id": "casa-bodyweight-squat",
+        "name": "Bodyweight Squat",
+        "env": "casa",
+        "category": "piernas",
+        "categoryLabel": "Piernas",
+        "muscles": "Cuádriceps, Glúteos, Isquiotibiales",
+        "level": "Principiante",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/casa-bodyweight-squat.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Bodyweight Squat alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en cuádriceps, glúteos, isquiotibiales."
         ],
-        tip: "Usa los topes de seguridad del rack ajustados a tu altura mínima."
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
     },
     {
-        id: "prensa-piernas",
-        name: "Prensa de piernas",
-        env: "gym",
-        category: "piernas",
-        categoryLabel: "Piernas",
-        muscles: "Cuádriceps y glúteos",
-        level: "Principiante",
-        recommended: "4 × 12 reps",
-        defaultSets: 4,
-        defaultReps: 12,
-        image: "assets/exercises/prensa-piernas.webp",
-        steps: [
-            "Coloca los pies al ancho de hombros en la plataforma con la espalda pegada al respaldo.",
-            "Libera los seguros y baja la plataforma hasta que las rodillas formen 90°.",
-            "Empuja extendiendo las piernas sin bloquear por completo las rodillas."
+        "id": "casa-leg-lift",
+        "name": "Leg Lift",
+        "env": "casa",
+        "category": "piernas",
+        "categoryLabel": "Piernas",
+        "muscles": "Glúteos, Isquiotibiales",
+        "level": "Principiante",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/casa-leg-lift.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Leg Lift alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en glúteos, isquiotibiales."
         ],
-        tip: "No dejes que la cadera se despegue del asiento al bajar."
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
     },
     {
-        id: "extension-cuadriceps",
-        name: "Extensión de cuádriceps",
-        env: "gym",
-        category: "piernas",
-        categoryLabel: "Piernas",
-        muscles: "Cuádriceps (aislamiento)",
-        level: "Principiante",
-        recommended: "3 × 15 reps",
-        defaultSets: 3,
-        defaultReps: 15,
-        image: "assets/exercises/extension-cuadriceps.webp",
-        steps: [
-            "Ajusta el respaldo para que la rodilla quede alineada con el eje de la máquina.",
-            "Extiende las piernas hasta arriba contrayendo los cuádriceps durante 1 segundo.",
-            "Baja de forma controlada sin dejar caer las placas."
+        "id": "casa-glute-kickback",
+        "name": "Glute Kickback",
+        "env": "casa",
+        "category": "piernas",
+        "categoryLabel": "Piernas",
+        "muscles": "Glúteos, Isquiotibiales",
+        "level": "Principiante",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/casa-glute-kickback.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Glute Kickback alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en glúteos, isquiotibiales."
         ],
-        tip: "Mantén la espalda apoyada y controla la fase de bajada."
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
     },
     {
-        id: "press-militar",
-        name: "Press militar con mancuernas",
-        env: "gym",
-        category: "hombros",
-        categoryLabel: "Hombros",
-        muscles: "Deltoides anterior y medio, tríceps",
-        level: "Intermedio",
-        recommended: "4 × 10 reps",
-        defaultSets: 4,
-        defaultReps: 10,
-        image: "assets/exercises/press-militar.webp",
-        steps: [
-            "Siéntate con la espalda firme en el banco y lleva las mancuernas a la altura de las orejas.",
-            "Empuja verticalmente hasta casi juntarlas sobre la cabeza.",
-            "Desciende de forma controlada hasta la posición inicial."
+        "id": "casa-floor-glute-ham-raise",
+        "name": "Floor Glute-Ham Raise",
+        "env": "casa",
+        "category": "piernas",
+        "categoryLabel": "Piernas",
+        "muscles": "Isquiotibiales, Gemelos, Glúteos",
+        "level": "Intermedio",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/casa-floor-glute-ham-raise.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Floor Glute-Ham Raise alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en isquiotibiales, gemelos, glúteos."
         ],
-        tip: "Mantén los codos ligeramente adelantados respecto al plano del cuerpo."
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
     },
     {
-        id: "elevaciones-laterales",
-        name: "Elevaciones laterales",
-        env: "gym",
-        category: "hombros",
-        categoryLabel: "Hombros",
-        muscles: "Deltoides lateral",
-        level: "Principiante",
-        recommended: "4 × 15 reps",
-        defaultSets: 4,
-        defaultReps: 15,
-        image: "assets/exercises/elevaciones-laterales.webp",
-        steps: [
-            "De pie con una mancuerna en cada mano a los costados y codos ligeramente doblados.",
-            "Eleva los brazos hacia los lados hasta la altura de los hombros.",
-            "Desciende lentamente resistiendo la gravedad."
+        "id": "casa-natural-glute-ham-raise",
+        "name": "Natural Glute Ham Raise",
+        "env": "casa",
+        "category": "piernas",
+        "categoryLabel": "Piernas",
+        "muscles": "Isquiotibiales, Gemelos, Glúteos",
+        "level": "Intermedio",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/casa-natural-glute-ham-raise.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Natural Glute Ham Raise alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en isquiotibiales, gemelos, glúteos."
         ],
-        tip: "Evita balancear el torso o encoger los trapecios."
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
     },
     {
-        id: "curl-barra",
-        name: "Curl de bíceps con barra",
-        env: "gym",
-        category: "brazos",
-        categoryLabel: "Brazos",
-        muscles: "Bíceps braquial y braquiorradial",
-        level: "Principiante",
-        recommended: "3 × 12 reps",
-        defaultSets: 3,
-        defaultReps: 12,
-        image: "assets/exercises/curl-barra.webp",
-        steps: [
-            "Sostén la barra con agarre supino al ancho de hombros y codos pegados al torso.",
-            "Flexiona los codos elevando la barra hacia los hombros sin mover la espalda.",
-            "Baja completamente de forma controlada."
+        "id": "casa-prone-manual-hamstring",
+        "name": "Prone Manual Hamstring",
+        "env": "casa",
+        "category": "piernas",
+        "categoryLabel": "Piernas",
+        "muscles": "Isquiotibiales",
+        "level": "Principiante",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/casa-prone-manual-hamstring.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Prone Manual Hamstring alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en isquiotibiales."
         ],
-        tip: "Mantén los codos fijos como bisagras."
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
     },
     {
-        id: "extension-triceps",
-        name: "Extensión de tríceps en polea",
-        env: "gym",
-        category: "brazos",
-        categoryLabel: "Brazos",
-        muscles: "Tríceps braquial",
-        level: "Principiante",
-        recommended: "3 × 12 reps",
-        defaultSets: 3,
-        defaultReps: 12,
-        image: "assets/exercises/extension-triceps.webp",
-        steps: [
-            "Toma la barra o cuerda de la polea alta y pega los codos a los costados.",
-            "Extiende los antebrazos hacia abajo apretando los tríceps al final.",
-            "Sube lentamente hasta unos 90° sin despegar los codos."
+        "id": "casa-handstand-push-ups",
+        "name": "Handstand Push-Ups",
+        "env": "casa",
+        "category": "hombros",
+        "categoryLabel": "Hombros",
+        "muscles": "Deltoides, Tríceps",
+        "level": "Avanzado",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/casa-handstand-push-ups.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Handstand Push-Ups alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en deltoides, tríceps."
         ],
-        tip: "Inclina levemente el torso al frente para mayor estabilidad."
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
     },
     {
-        id: "crunch-polea",
-        name: "Crunch en polea",
-        env: "gym",
-        category: "abdomen",
-        categoryLabel: "Abdomen",
-        muscles: "Recto abdominal con carga progresiva",
-        level: "Intermedio",
-        recommended: "3 × 15 reps",
-        defaultSets: 3,
-        defaultReps: 15,
-        image: "assets/exercises/crunch-polea.webp",
-        steps: [
-            "Arrodíllate frente a la polea alta sosteniendo la cuerda junto a la cabeza.",
-            "Flexiona la columna llevando los codos hacia las rodillas mientras exhalas.",
-            "Regresa arriba de manera controlada manteniendo la cadera fija."
+        "id": "casa-arm-circles",
+        "name": "Arm Circles",
+        "env": "casa",
+        "category": "hombros",
+        "categoryLabel": "Hombros",
+        "muscles": "Deltoides, Trapecio",
+        "level": "Principiante",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/casa-arm-circles.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Arm Circles alineando la espalda y activando el core.",
+            "Ejecuta el movimiento con control muscular evitando impulsos bruscos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión."
         ],
-        tip: "El movimiento debe venir de enrollar el abdomen, no de sentarse sobre los talones."
+        "tip": "Controla la bajada durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "casa-back-flyes-with-bands",
+        "name": "Back Flyes - With Bands",
+        "env": "casa",
+        "category": "hombros",
+        "categoryLabel": "Hombros",
+        "muscles": "Deltoides, Espalda media, Tríceps",
+        "level": "Principiante",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/casa-back-flyes-with-bands.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Back Flyes - With Bands alineando la espalda y activando el core.",
+            "Ejecuta el movimiento con control muscular evitando impulsos bruscos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión."
+        ],
+        "tip": "Controla la bajada durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "casa-band-pull-apart",
+        "name": "Band Pull Apart",
+        "env": "casa",
+        "category": "hombros",
+        "categoryLabel": "Hombros",
+        "muscles": "Deltoides, Espalda media, Trapecio",
+        "level": "Principiante",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/casa-band-pull-apart.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Band Pull Apart alineando la espalda y activando el core.",
+            "Ejecuta el movimiento con control muscular evitando impulsos bruscos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión."
+        ],
+        "tip": "Controla la bajada durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "casa-battling-ropes",
+        "name": "Battling Ropes",
+        "env": "casa",
+        "category": "hombros",
+        "categoryLabel": "Hombros",
+        "muscles": "Deltoides, Pectoral, Antebrazos",
+        "level": "Principiante",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/casa-battling-ropes.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Battling Ropes alineando la espalda y activando el core.",
+            "Ejecuta el movimiento con control muscular evitando impulsos bruscos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión."
+        ],
+        "tip": "Controla la bajada durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "casa-chair-upper-body-stretch",
+        "name": "Chair Upper Body Stretch",
+        "env": "casa",
+        "category": "hombros",
+        "categoryLabel": "Hombros",
+        "muscles": "Deltoides, Bíceps, Pectoral",
+        "level": "Principiante",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/casa-chair-upper-body-stretch.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Chair Upper Body Stretch alineando la espalda y activando el core.",
+            "Ejecuta el movimiento con control muscular evitando impulsos bruscos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión."
+        ],
+        "tip": "Controla la bajada durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "casa-dips-triceps-version",
+        "name": "Dips - Triceps Version",
+        "env": "casa",
+        "category": "brazos",
+        "categoryLabel": "Brazos",
+        "muscles": "Tríceps, Pectoral, Deltoides",
+        "level": "Principiante",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/casa-dips-triceps-version.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Dips - Triceps Version alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en tríceps, pectoral, deltoides."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "casa-body-tricep-press",
+        "name": "Body Tricep Press",
+        "env": "casa",
+        "category": "brazos",
+        "categoryLabel": "Brazos",
+        "muscles": "Tríceps",
+        "level": "Principiante",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/casa-body-tricep-press.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Body Tricep Press alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en tríceps."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "casa-bench-dips",
+        "name": "Bench Dips",
+        "env": "casa",
+        "category": "brazos",
+        "categoryLabel": "Brazos",
+        "muscles": "Tríceps, Pectoral, Deltoides",
+        "level": "Principiante",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/casa-bench-dips.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Bench Dips alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en tríceps, pectoral, deltoides."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "casa-push-ups-close-triceps-position",
+        "name": "Push-Ups - Close Triceps Position",
+        "env": "casa",
+        "category": "brazos",
+        "categoryLabel": "Brazos",
+        "muscles": "Tríceps, Pectoral, Deltoides",
+        "level": "Intermedio",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/casa-push-ups-close-triceps-position.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Push-Ups - Close Triceps Position alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en tríceps, pectoral, deltoides."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "casa-standing-towel-triceps-extension",
+        "name": "Standing Towel Triceps Extension",
+        "env": "casa",
+        "category": "brazos",
+        "categoryLabel": "Brazos",
+        "muscles": "Tríceps",
+        "level": "Principiante",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/casa-standing-towel-triceps-extension.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Standing Towel Triceps Extension alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en tríceps."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "casa-incline-push-up-close-grip",
+        "name": "Incline Push-Up Close-Grip",
+        "env": "casa",
+        "category": "brazos",
+        "categoryLabel": "Brazos",
+        "muscles": "Tríceps, Pectoral, Deltoides",
+        "level": "Principiante",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/casa-incline-push-up-close-grip.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Incline Push-Up Close-Grip alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en tríceps, pectoral, deltoides."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "casa-body-up",
+        "name": "Body-Up",
+        "env": "casa",
+        "category": "brazos",
+        "categoryLabel": "Brazos",
+        "muscles": "Tríceps, Abdominales, Antebrazos",
+        "level": "Intermedio",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/casa-body-up.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Body-Up alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en tríceps, abdominales, antebrazos."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "casa-cocoons",
+        "name": "Cocoons",
+        "env": "casa",
+        "category": "abdomen",
+        "categoryLabel": "Abdomen",
+        "muscles": "Abdominales",
+        "level": "Principiante",
+        "recommended": "4 × 15 reps",
+        "defaultSets": 4,
+        "defaultReps": 15,
+        "image": "assets/exercises/casa-cocoons.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Cocoons alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en abdominales."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "casa-dead-bug",
+        "name": "Dead Bug",
+        "env": "casa",
+        "category": "abdomen",
+        "categoryLabel": "Abdomen",
+        "muscles": "Abdominales",
+        "level": "Principiante",
+        "recommended": "4 × 15 reps",
+        "defaultSets": 4,
+        "defaultReps": 15,
+        "image": "assets/exercises/casa-dead-bug.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Dead Bug alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en abdominales."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "casa-plank",
+        "name": "Plank",
+        "env": "casa",
+        "category": "abdomen",
+        "categoryLabel": "Abdomen",
+        "muscles": "Abdominales",
+        "level": "Principiante",
+        "recommended": "4 × 15 reps",
+        "defaultSets": 4,
+        "defaultReps": 15,
+        "image": "assets/exercises/casa-plank.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Plank alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en abdominales."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "casa-butt-ups",
+        "name": "Butt-Ups",
+        "env": "casa",
+        "category": "abdomen",
+        "categoryLabel": "Abdomen",
+        "muscles": "Abdominales",
+        "level": "Principiante",
+        "recommended": "4 × 15 reps",
+        "defaultSets": 4,
+        "defaultReps": 15,
+        "image": "assets/exercises/casa-butt-ups.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Butt-Ups alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en abdominales."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "casa-air-bike",
+        "name": "Air Bike",
+        "env": "casa",
+        "category": "abdomen",
+        "categoryLabel": "Abdomen",
+        "muscles": "Abdominales",
+        "level": "Principiante",
+        "recommended": "4 × 15 reps",
+        "defaultSets": 4,
+        "defaultReps": 15,
+        "image": "assets/exercises/casa-air-bike.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Air Bike alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en abdominales."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "casa-3-4-sit-up",
+        "name": "3/4 Sit-Up",
+        "env": "casa",
+        "category": "abdomen",
+        "categoryLabel": "Abdomen",
+        "muscles": "Abdominales",
+        "level": "Principiante",
+        "recommended": "4 × 15 reps",
+        "defaultSets": 4,
+        "defaultReps": 15,
+        "image": "assets/exercises/casa-3-4-sit-up.webp",
+        "steps": [
+            "Adopta la postura inicial estable para 3/4 Sit-Up alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en abdominales."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "casa-crunches",
+        "name": "Crunches",
+        "env": "casa",
+        "category": "abdomen",
+        "categoryLabel": "Abdomen",
+        "muscles": "Abdominales",
+        "level": "Principiante",
+        "recommended": "4 × 15 reps",
+        "defaultSets": 4,
+        "defaultReps": 15,
+        "image": "assets/exercises/casa-crunches.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Crunches alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en abdominales."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "casa-sit-up",
+        "name": "Sit-Up",
+        "env": "casa",
+        "category": "abdomen",
+        "categoryLabel": "Abdomen",
+        "muscles": "Abdominales",
+        "level": "Principiante",
+        "recommended": "4 × 15 reps",
+        "defaultSets": 4,
+        "defaultReps": 15,
+        "image": "assets/exercises/casa-sit-up.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Sit-Up alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en abdominales."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "casa-star-jump",
+        "name": "Star Jump",
+        "env": "casa",
+        "category": "cardio",
+        "categoryLabel": "Cardio",
+        "muscles": "Cuádriceps, Gemelos, Glúteos",
+        "level": "Principiante",
+        "recommended": "3 × 20 reps",
+        "defaultSets": 3,
+        "defaultReps": 20,
+        "image": "assets/exercises/casa-star-jump.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Star Jump alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en cuádriceps, gemelos, glúteos."
+        ],
+        "tip": "Mantén un ritmo constante y controla la respiración durante toda la serie."
+    },
+    {
+        "id": "casa-bench-jump",
+        "name": "Bench Jump",
+        "env": "casa",
+        "category": "cardio",
+        "categoryLabel": "Cardio",
+        "muscles": "Cuádriceps, Gemelos, Glúteos",
+        "level": "Intermedio",
+        "recommended": "3 × 20 reps",
+        "defaultSets": 3,
+        "defaultReps": 20,
+        "image": "assets/exercises/casa-bench-jump.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Bench Jump alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en cuádriceps, gemelos, glúteos."
+        ],
+        "tip": "Mantén un ritmo constante y controla la respiración durante toda la serie."
+    },
+    {
+        "id": "casa-split-jump",
+        "name": "Split Jump",
+        "env": "casa",
+        "category": "cardio",
+        "categoryLabel": "Cardio",
+        "muscles": "Cuádriceps, Gemelos, Glúteos",
+        "level": "Principiante",
+        "recommended": "3 × 20 reps",
+        "defaultSets": 3,
+        "defaultReps": 20,
+        "image": "assets/exercises/casa-split-jump.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Split Jump alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en cuádriceps, gemelos, glúteos."
+        ],
+        "tip": "Mantén un ritmo constante y controla la respiración durante toda la serie."
+    },
+    {
+        "id": "casa-rocket-jump",
+        "name": "Rocket Jump",
+        "env": "casa",
+        "category": "cardio",
+        "categoryLabel": "Cardio",
+        "muscles": "Cuádriceps, Gemelos, Isquiotibiales",
+        "level": "Principiante",
+        "recommended": "3 × 20 reps",
+        "defaultSets": 3,
+        "defaultReps": 20,
+        "image": "assets/exercises/casa-rocket-jump.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Rocket Jump alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en cuádriceps, gemelos, isquiotibiales."
+        ],
+        "tip": "Mantén un ritmo constante y controla la respiración durante toda la serie."
+    },
+    {
+        "id": "casa-fast-skipping",
+        "name": "Fast Skipping",
+        "env": "casa",
+        "category": "cardio",
+        "categoryLabel": "Cardio",
+        "muscles": "Cuádriceps, Abductores, Aductores",
+        "level": "Principiante",
+        "recommended": "3 × 20 reps",
+        "defaultSets": 3,
+        "defaultReps": 20,
+        "image": "assets/exercises/casa-fast-skipping.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Fast Skipping alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en cuádriceps, abductores, aductores."
+        ],
+        "tip": "Mantén un ritmo constante y controla la respiración durante toda la serie."
+    },
+    {
+        "id": "casa-plyo-push-up",
+        "name": "Plyo Push-up",
+        "env": "casa",
+        "category": "cardio",
+        "categoryLabel": "Cardio",
+        "muscles": "Pectoral, Deltoides, Tríceps",
+        "level": "Principiante",
+        "recommended": "3 × 20 reps",
+        "defaultSets": 3,
+        "defaultReps": 20,
+        "image": "assets/exercises/casa-plyo-push-up.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Plyo Push-up alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en pectoral, deltoides, tríceps."
+        ],
+        "tip": "Mantén un ritmo constante y controla la respiración durante toda la serie."
+    },
+    {
+        "id": "gym-bodyweight-flyes",
+        "name": "Bodyweight Flyes",
+        "env": "gym",
+        "category": "pecho",
+        "categoryLabel": "Pecho",
+        "muscles": "Pectoral, Abdominales, Deltoides",
+        "level": "Intermedio",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/gym-bodyweight-flyes.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Bodyweight Flyes alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en pectoral, abdominales, deltoides."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "gym-cable-crossover",
+        "name": "Cable Crossover",
+        "env": "gym",
+        "category": "pecho",
+        "categoryLabel": "Pecho",
+        "muscles": "Pectoral, Deltoides",
+        "level": "Principiante",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/gym-cable-crossover.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Cable Crossover alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en pectoral, deltoides."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "gym-butterfly",
+        "name": "Butterfly",
+        "env": "gym",
+        "category": "pecho",
+        "categoryLabel": "Pecho",
+        "muscles": "Pectoral",
+        "level": "Principiante",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/gym-butterfly.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Butterfly alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en pectoral."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "gym-cable-iron-cross",
+        "name": "Cable Iron Cross",
+        "env": "gym",
+        "category": "pecho",
+        "categoryLabel": "Pecho",
+        "muscles": "Pectoral",
+        "level": "Principiante",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/gym-cable-iron-cross.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Cable Iron Cross alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en pectoral."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "gym-neck-press",
+        "name": "Neck Press",
+        "env": "gym",
+        "category": "pecho",
+        "categoryLabel": "Pecho",
+        "muscles": "Pectoral, Deltoides, Tríceps",
+        "level": "Intermedio",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/gym-neck-press.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Neck Press alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en pectoral, deltoides, tríceps."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "gym-dumbbell-flyes",
+        "name": "Dumbbell Flyes",
+        "env": "gym",
+        "category": "pecho",
+        "categoryLabel": "Pecho",
+        "muscles": "Pectoral",
+        "level": "Principiante",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/gym-dumbbell-flyes.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Dumbbell Flyes alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en pectoral."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "gym-around-the-worlds",
+        "name": "Around The Worlds",
+        "env": "gym",
+        "category": "pecho",
+        "categoryLabel": "Pecho",
+        "muscles": "Pectoral, Deltoides",
+        "level": "Intermedio",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/gym-around-the-worlds.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Around The Worlds alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en pectoral, deltoides."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "gym-dumbbell-shrug",
+        "name": "Dumbbell Shrug",
+        "env": "gym",
+        "category": "espalda",
+        "categoryLabel": "Espalda",
+        "muscles": "Trapecio",
+        "level": "Principiante",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/gym-dumbbell-shrug.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Dumbbell Shrug alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en trapecio."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "gym-shotgun-row",
+        "name": "Shotgun Row",
+        "env": "gym",
+        "category": "espalda",
+        "categoryLabel": "Espalda",
+        "muscles": "Dorsales, Bíceps, Espalda media",
+        "level": "Principiante",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/gym-shotgun-row.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Shotgun Row alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en dorsales, bíceps, espalda media."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "gym-cable-shrugs",
+        "name": "Cable Shrugs",
+        "env": "gym",
+        "category": "espalda",
+        "categoryLabel": "Espalda",
+        "muscles": "Trapecio",
+        "level": "Principiante",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/gym-cable-shrugs.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Cable Shrugs alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en trapecio."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "gym-barbell-shrug",
+        "name": "Barbell Shrug",
+        "env": "gym",
+        "category": "espalda",
+        "categoryLabel": "Espalda",
+        "muscles": "Trapecio",
+        "level": "Principiante",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/gym-barbell-shrug.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Barbell Shrug alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en trapecio."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "gym-rack-pulls",
+        "name": "Rack Pulls",
+        "env": "gym",
+        "category": "espalda",
+        "categoryLabel": "Espalda",
+        "muscles": "Zona lumbar, Antebrazos, Glúteos",
+        "level": "Intermedio",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/gym-rack-pulls.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Rack Pulls alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en zona lumbar, antebrazos, glúteos."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "gym-snatch-shrug",
+        "name": "Snatch Shrug",
+        "env": "gym",
+        "category": "espalda",
+        "categoryLabel": "Espalda",
+        "muscles": "Trapecio, Antebrazos, Deltoides",
+        "level": "Intermedio",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/gym-snatch-shrug.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Snatch Shrug alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en trapecio, antebrazos, deltoides."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "gym-leverage-shrug",
+        "name": "Leverage Shrug",
+        "env": "gym",
+        "category": "espalda",
+        "categoryLabel": "Espalda",
+        "muscles": "Trapecio, Antebrazos",
+        "level": "Principiante",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/gym-leverage-shrug.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Leverage Shrug alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en trapecio, antebrazos."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "gym-clean-shrug",
+        "name": "Clean Shrug",
+        "env": "gym",
+        "category": "espalda",
+        "categoryLabel": "Espalda",
+        "muscles": "Trapecio, Antebrazos, Deltoides",
+        "level": "Principiante",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/gym-clean-shrug.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Clean Shrug alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en trapecio, antebrazos, deltoides."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "gym-clean",
+        "name": "Clean",
+        "env": "gym",
+        "category": "piernas",
+        "categoryLabel": "Piernas",
+        "muscles": "Isquiotibiales, Gemelos, Antebrazos",
+        "level": "Intermedio",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/gym-clean.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Clean alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en isquiotibiales, gemelos, antebrazos."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "gym-clean-pull",
+        "name": "Clean Pull",
+        "env": "gym",
+        "category": "piernas",
+        "categoryLabel": "Piernas",
+        "muscles": "Cuádriceps, Antebrazos, Glúteos",
+        "level": "Intermedio",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/gym-clean-pull.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Clean Pull alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en cuádriceps, antebrazos, glúteos."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "gym-power-jerk",
+        "name": "Power Jerk",
+        "env": "gym",
+        "category": "piernas",
+        "categoryLabel": "Piernas",
+        "muscles": "Cuádriceps, Abdominales, Gemelos",
+        "level": "Avanzado",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/gym-power-jerk.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Power Jerk alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en cuádriceps, abdominales, gemelos."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "gym-snatch",
+        "name": "Snatch",
+        "env": "gym",
+        "category": "piernas",
+        "categoryLabel": "Piernas",
+        "muscles": "Cuádriceps, Bíceps, Glúteos",
+        "level": "Intermedio",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/gym-snatch.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Snatch alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en cuádriceps, bíceps, glúteos."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "gym-hang-clean",
+        "name": "Hang Clean",
+        "env": "gym",
+        "category": "piernas",
+        "categoryLabel": "Piernas",
+        "muscles": "Cuádriceps, Gemelos, Antebrazos",
+        "level": "Intermedio",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/gym-hang-clean.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Hang Clean alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en cuádriceps, gemelos, antebrazos."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "gym-hack-squat",
+        "name": "Hack Squat",
+        "env": "gym",
+        "category": "piernas",
+        "categoryLabel": "Piernas",
+        "muscles": "Cuádriceps, Gemelos, Glúteos",
+        "level": "Principiante",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/gym-hack-squat.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Hack Squat alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en cuádriceps, gemelos, glúteos."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "gym-leg-press",
+        "name": "Leg Press",
+        "env": "gym",
+        "category": "piernas",
+        "categoryLabel": "Piernas",
+        "muscles": "Cuádriceps, Gemelos, Glúteos",
+        "level": "Principiante",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/gym-leg-press.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Leg Press alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en cuádriceps, gemelos, glúteos."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "gym-box-squat",
+        "name": "Box Squat",
+        "env": "gym",
+        "category": "piernas",
+        "categoryLabel": "Piernas",
+        "muscles": "Cuádriceps, Aductores, Gemelos",
+        "level": "Intermedio",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/gym-box-squat.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Box Squat alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en cuádriceps, aductores, gemelos."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "gym-calf-press",
+        "name": "Calf Press",
+        "env": "gym",
+        "category": "piernas",
+        "categoryLabel": "Piernas",
+        "muscles": "Gemelos",
+        "level": "Principiante",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/gym-calf-press.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Calf Press alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en gemelos."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "gym-face-pull",
+        "name": "Face Pull",
+        "env": "gym",
+        "category": "hombros",
+        "categoryLabel": "Hombros",
+        "muscles": "Deltoides, Espalda media",
+        "level": "Intermedio",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/gym-face-pull.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Face Pull alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en deltoides, espalda media."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "gym-iron-cross",
+        "name": "Iron Cross",
+        "env": "gym",
+        "category": "hombros",
+        "categoryLabel": "Hombros",
+        "muscles": "Deltoides, Pectoral, Glúteos",
+        "level": "Intermedio",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/gym-iron-cross.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Iron Cross alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en deltoides, pectoral, glúteos."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "gym-rack-delivery",
+        "name": "Rack Delivery",
+        "env": "gym",
+        "category": "hombros",
+        "categoryLabel": "Hombros",
+        "muscles": "Deltoides, Antebrazos, Trapecio",
+        "level": "Intermedio",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/gym-rack-delivery.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Rack Delivery alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en deltoides, antebrazos, trapecio."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "gym-car-drivers",
+        "name": "Car Drivers",
+        "env": "gym",
+        "category": "hombros",
+        "categoryLabel": "Hombros",
+        "muscles": "Deltoides, Antebrazos",
+        "level": "Principiante",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/gym-car-drivers.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Car Drivers alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en deltoides, antebrazos."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "gym-jerk-balance",
+        "name": "Jerk Balance",
+        "env": "gym",
+        "category": "hombros",
+        "categoryLabel": "Hombros",
+        "muscles": "Deltoides, Glúteos, Isquiotibiales",
+        "level": "Intermedio",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/gym-jerk-balance.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Jerk Balance alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en deltoides, glúteos, isquiotibiales."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "gym-cuban-press",
+        "name": "Cuban Press",
+        "env": "gym",
+        "category": "hombros",
+        "categoryLabel": "Hombros",
+        "muscles": "Deltoides, Trapecio",
+        "level": "Intermedio",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/gym-cuban-press.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Cuban Press alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en deltoides, trapecio."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "gym-push-press",
+        "name": "Push Press",
+        "env": "gym",
+        "category": "hombros",
+        "categoryLabel": "Hombros",
+        "muscles": "Deltoides, Cuádriceps, Tríceps",
+        "level": "Avanzado",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/gym-push-press.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Push Press alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en deltoides, cuádriceps, tríceps."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "gym-tate-press",
+        "name": "Tate Press",
+        "env": "gym",
+        "category": "brazos",
+        "categoryLabel": "Brazos",
+        "muscles": "Tríceps, Pectoral, Deltoides",
+        "level": "Intermedio",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/gym-tate-press.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Tate Press alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en tríceps, pectoral, deltoides."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "gym-drag-curl",
+        "name": "Drag Curl",
+        "env": "gym",
+        "category": "brazos",
+        "categoryLabel": "Brazos",
+        "muscles": "Bíceps, Antebrazos",
+        "level": "Intermedio",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/gym-drag-curl.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Drag Curl alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en bíceps, antebrazos."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "gym-board-press",
+        "name": "Board Press",
+        "env": "gym",
+        "category": "brazos",
+        "categoryLabel": "Brazos",
+        "muscles": "Tríceps, Pectoral, Antebrazos",
+        "level": "Intermedio",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/gym-board-press.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Board Press alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en tríceps, pectoral, antebrazos."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "gym-jm-press",
+        "name": "JM Press",
+        "env": "gym",
+        "category": "brazos",
+        "categoryLabel": "Brazos",
+        "muscles": "Tríceps, Pectoral, Deltoides",
+        "level": "Principiante",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/gym-jm-press.webp",
+        "steps": [
+            "Adopta la postura inicial estable para JM Press alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en tríceps, pectoral, deltoides."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "gym-dip-machine",
+        "name": "Dip Machine",
+        "env": "gym",
+        "category": "brazos",
+        "categoryLabel": "Brazos",
+        "muscles": "Tríceps, Pectoral, Deltoides",
+        "level": "Principiante",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/gym-dip-machine.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Dip Machine alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en tríceps, pectoral, deltoides."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "gym-ez-bar-curl",
+        "name": "EZ-Bar Curl",
+        "env": "gym",
+        "category": "brazos",
+        "categoryLabel": "Brazos",
+        "muscles": "Bíceps",
+        "level": "Principiante",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/gym-ez-bar-curl.webp",
+        "steps": [
+            "Adopta la postura inicial estable para EZ-Bar Curl alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en bíceps."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "gym-floor-press",
+        "name": "Floor Press",
+        "env": "gym",
+        "category": "brazos",
+        "categoryLabel": "Brazos",
+        "muscles": "Tríceps, Pectoral, Deltoides",
+        "level": "Intermedio",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/gym-floor-press.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Floor Press alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en tríceps, pectoral, deltoides."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "gym-pin-presses",
+        "name": "Pin Presses",
+        "env": "gym",
+        "category": "brazos",
+        "categoryLabel": "Brazos",
+        "muscles": "Tríceps, Pectoral, Antebrazos",
+        "level": "Intermedio",
+        "recommended": "4 × 10 reps",
+        "defaultSets": 4,
+        "defaultReps": 10,
+        "image": "assets/exercises/gym-pin-presses.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Pin Presses alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en tríceps, pectoral, antebrazos."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "gym-press-sit-up",
+        "name": "Press Sit-Up",
+        "env": "gym",
+        "category": "abdomen",
+        "categoryLabel": "Abdomen",
+        "muscles": "Abdominales, Pectoral, Deltoides",
+        "level": "Avanzado",
+        "recommended": "4 × 15 reps",
+        "defaultSets": 4,
+        "defaultReps": 15,
+        "image": "assets/exercises/gym-press-sit-up.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Press Sit-Up alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en abdominales, pectoral, deltoides."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "gym-pallof-press",
+        "name": "Pallof Press",
+        "env": "gym",
+        "category": "abdomen",
+        "categoryLabel": "Abdomen",
+        "muscles": "Abdominales, Pectoral, Deltoides",
+        "level": "Principiante",
+        "recommended": "4 × 15 reps",
+        "defaultSets": 4,
+        "defaultReps": 15,
+        "image": "assets/exercises/gym-pallof-press.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Pallof Press alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en abdominales, pectoral, deltoides."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "gym-landmine-180s",
+        "name": "Landmine 180's",
+        "env": "gym",
+        "category": "abdomen",
+        "categoryLabel": "Abdomen",
+        "muscles": "Abdominales, Glúteos, Zona lumbar",
+        "level": "Principiante",
+        "recommended": "4 × 15 reps",
+        "defaultSets": 4,
+        "defaultReps": 15,
+        "image": "assets/exercises/gym-landmine-180s.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Landmine 180's alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en abdominales, glúteos, zona lumbar."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "gym-cable-crunch",
+        "name": "Cable Crunch",
+        "env": "gym",
+        "category": "abdomen",
+        "categoryLabel": "Abdomen",
+        "muscles": "Abdominales",
+        "level": "Principiante",
+        "recommended": "4 × 15 reps",
+        "defaultSets": 4,
+        "defaultReps": 15,
+        "image": "assets/exercises/gym-cable-crunch.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Cable Crunch alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en abdominales."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "gym-spell-caster",
+        "name": "Spell Caster",
+        "env": "gym",
+        "category": "abdomen",
+        "categoryLabel": "Abdomen",
+        "muscles": "Abdominales, Glúteos, Deltoides",
+        "level": "Principiante",
+        "recommended": "4 × 15 reps",
+        "defaultSets": 4,
+        "defaultReps": 15,
+        "image": "assets/exercises/gym-spell-caster.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Spell Caster alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en abdominales, glúteos, deltoides."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "gym-rope-crunch",
+        "name": "Rope Crunch",
+        "env": "gym",
+        "category": "abdomen",
+        "categoryLabel": "Abdomen",
+        "muscles": "Abdominales",
+        "level": "Principiante",
+        "recommended": "4 × 15 reps",
+        "defaultSets": 4,
+        "defaultReps": 15,
+        "image": "assets/exercises/gym-rope-crunch.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Rope Crunch alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en abdominales."
+        ],
+        "tip": "Controla el descenso durante 2 segundos para maximizar el estímulo muscular."
+    },
+    {
+        "id": "gym-step-mill",
+        "name": "Step Mill",
+        "env": "gym",
+        "category": "cardio",
+        "categoryLabel": "Cardio",
+        "muscles": "Cuádriceps, Gemelos, Glúteos",
+        "level": "Intermedio",
+        "recommended": "3 × 20 reps",
+        "defaultSets": 3,
+        "defaultReps": 20,
+        "image": "assets/exercises/gym-step-mill.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Step Mill alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en cuádriceps, gemelos, glúteos."
+        ],
+        "tip": "Mantén un ritmo constante y controla la respiración durante toda la serie."
+    },
+    {
+        "id": "gym-recumbent-bike",
+        "name": "Recumbent Bike",
+        "env": "gym",
+        "category": "cardio",
+        "categoryLabel": "Cardio",
+        "muscles": "Cuádriceps, Gemelos, Glúteos",
+        "level": "Principiante",
+        "recommended": "3 × 20 reps",
+        "defaultSets": 3,
+        "defaultReps": 20,
+        "image": "assets/exercises/gym-recumbent-bike.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Recumbent Bike alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en cuádriceps, gemelos, glúteos."
+        ],
+        "tip": "Mantén un ritmo constante y controla la respiración durante toda la serie."
+    },
+    {
+        "id": "gym-vertical-swing",
+        "name": "Vertical Swing",
+        "env": "gym",
+        "category": "cardio",
+        "categoryLabel": "Cardio",
+        "muscles": "Isquiotibiales, Glúteos, Cuádriceps",
+        "level": "Principiante",
+        "recommended": "3 × 20 reps",
+        "defaultSets": 3,
+        "defaultReps": 20,
+        "image": "assets/exercises/gym-vertical-swing.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Vertical Swing alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en isquiotibiales, glúteos, cuádriceps."
+        ],
+        "tip": "Mantén un ritmo constante y controla la respiración durante toda la serie."
+    },
+    {
+        "id": "gym-elliptical-trainer",
+        "name": "Elliptical Trainer",
+        "env": "gym",
+        "category": "cardio",
+        "categoryLabel": "Cardio",
+        "muscles": "Cuádriceps, Gemelos, Glúteos",
+        "level": "Intermedio",
+        "recommended": "3 × 20 reps",
+        "defaultSets": 3,
+        "defaultReps": 20,
+        "image": "assets/exercises/gym-elliptical-trainer.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Elliptical Trainer alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en cuádriceps, gemelos, glúteos."
+        ],
+        "tip": "Mantén un ritmo constante y controla la respiración durante toda la serie."
+    },
+    {
+        "id": "gym-stairmaster",
+        "name": "Stairmaster",
+        "env": "gym",
+        "category": "cardio",
+        "categoryLabel": "Cardio",
+        "muscles": "Cuádriceps, Gemelos, Glúteos",
+        "level": "Intermedio",
+        "recommended": "3 × 20 reps",
+        "defaultSets": 3,
+        "defaultReps": 20,
+        "image": "assets/exercises/gym-stairmaster.webp",
+        "steps": [
+            "Adopta la postura inicial estable para Stairmaster alineando la espalda y activando el core.",
+            "Ejecuta la fase principal con control muscular evitando impulsos bruscos o balanceos.",
+            "Regresa suavemente a la posición inicial manteniendo la tensión en cuádriceps, gemelos, glúteos."
+        ],
+        "tip": "Mantén un ritmo constante y controla la respiración durante toda la serie."
     }
 ];

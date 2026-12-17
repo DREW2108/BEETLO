@@ -31,7 +31,9 @@ public final class BeetloNotificationHelper {
     public static final String KEY_TONE_TITLE = "tone_title";
 
     private static final String CHANNEL_PREFIX = "beetlo_reminders_";
+    private static final String LIVE_CHANNEL_ID = "beetlo_live_island";
     private static final int REMINDER_REQUEST_CODE = 4201;
+    private static final int LIVE_ISLAND_NOTIFICATION_ID = 4202;
 
     private BeetloNotificationHelper() {}
 
@@ -232,5 +234,64 @@ public final class BeetloNotificationHelper {
             PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
         );
         alarmManager.cancel(pendingIntent);
+    }
+
+    public static void showLiveIsland(Context context, String title, String body, int durationSeconds) {
+        NotificationManager nm = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (nm == null) return;
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && nm.getNotificationChannel(LIVE_CHANNEL_ID) == null) {
+            NotificationChannel liveChannel = new NotificationChannel(
+                LIVE_CHANNEL_ID,
+                "Actividad en vivo BEETLO",
+                NotificationManager.IMPORTANCE_LOW
+            );
+            liveChannel.setDescription("Muestra tu entrenamiento o temporizador activo en la isla dinámica.");
+            liveChannel.setSound(null, null);
+            liveChannel.enableVibration(false);
+            nm.createNotificationChannel(liveChannel);
+        }
+
+        Intent openIntent = new Intent(context, MainActivity.class);
+        openIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        PendingIntent contentIntent = PendingIntent.getActivity(
+            context,
+            1,
+            openIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+        );
+
+        NotificationCompat.Builder builder = new NotificationCompat.Builder(context, LIVE_CHANNEL_ID)
+            .setSmallIcon(R.drawable.ic_stat_beetlo)
+            .setLargeIcon(BitmapFactory.decodeResource(context.getResources(), R.mipmap.ic_launcher))
+            .setContentTitle(title != null && !title.isEmpty() ? title : "BEETLO · Entrenando")
+            .setContentText(body != null ? body : "")
+            .setOngoing(true)
+            .setOnlyAlertOnce(true)
+            .setCategory(NotificationCompat.CATEGORY_STOPWATCH)
+            .setPriority(NotificationCompat.PRIORITY_LOW)
+            .setColor(0xFFD4AF37)
+            .setContentIntent(contentIntent);
+
+        if (durationSeconds > 0) {
+            long endMs = System.currentTimeMillis() + (durationSeconds * 1000L);
+            builder.setWhen(endMs)
+                .setUsesChronometer(true);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                builder.setChronometerCountDown(true);
+            }
+        } else {
+            builder.setWhen(System.currentTimeMillis())
+                .setUsesChronometer(true);
+        }
+
+        nm.notify(LIVE_ISLAND_NOTIFICATION_ID, builder.build());
+    }
+
+    public static void stopLiveIsland(Context context) {
+        NotificationManager nm = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (nm != null) {
+            nm.cancel(LIVE_ISLAND_NOTIFICATION_ID);
+        }
     }
 }

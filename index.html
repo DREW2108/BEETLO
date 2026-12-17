@@ -21,6 +21,32 @@
 
 <body>
 
+    <!-- DYNAMIC ISLAND -->
+    <div class="dynamic-island-wrap">
+        <div class="dynamic-island" id="dynamic-island" role="region" aria-label="Actividad en vivo">
+            <button type="button" class="di-compact" id="di-toggle-btn" aria-expanded="false">
+                <span class="di-dot"></span>
+                <span class="di-compact-text" id="di-compact-text">BEETLO · Listo</span>
+                <span class="di-badge" id="di-compact-badge">0 XP</span>
+            </button>
+            <div class="di-expanded" id="di-expanded">
+                <div class="di-exp-header">
+                    <div>
+                        <span class="di-exp-eyebrow" id="di-exp-eyebrow">ACTIVIDAD EN VIVO</span>
+                        <strong id="di-exp-title">Tu entrenamiento</strong>
+                    </div>
+                    <button type="button" class="di-close-btn" id="di-collapse-btn" aria-label="Contraer isla">✕</button>
+                </div>
+                <p class="di-exp-subtitle" id="di-exp-subtitle">Toca un ejercicio o inicia una rutina para activar el temporizador.</p>
+                <div class="di-exp-actions" id="di-exp-actions">
+                    <button type="button" class="di-action-pill" id="di-rest-60-btn">Descanso 60s</button>
+                    <button type="button" class="di-action-pill" id="di-rest-90-btn">Descanso 90s</button>
+                    <button type="button" class="di-action-pill danger" id="di-stop-timer-btn" hidden>Detener</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- APP -->
     <div class="app" id="app">
 
@@ -39,29 +65,41 @@
 
             <nav class="navigation">
                 <button class="nav-item active" data-page="dashboard">
-                    <span>⌂</span> Inicio
+                    <span class="nav-svg">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
+                    </span> Inicio
                 </button>
 
                 <button class="nav-item" data-page="training">
-                    <span>✦</span> Entrenamiento
+                    <span class="nav-svg">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11M6.5 17.5h11M4 9v6M20 9v6M7 5v14M17 5v14"/></svg>
+                    </span> Entrenamiento
                 </button>
 
                 <button class="nav-item" data-page="history">
-                    <span>▤</span> Historial
+                    <span class="nav-svg">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M8 2v4M16 2v4M3 10h18M8 14h4M8 18h7"/></svg>
+                    </span> Historial
                 </button>
 
                 <button class="nav-item" data-page="statistics">
-                    <span>◷</span> Estadísticas
+                    <span class="nav-svg">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V14M10 20V8M16 20v-9M22 20V4"/></svg>
+                    </span> Estadísticas
                 </button>
 
                 <button class="nav-item" data-page="mascot">
-                    <span>♧</span> Mi Beetlo
+                    <span class="nav-svg">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v5M9 9h6l2 4v5a5 5 0 0 1-10 0v-5l2-4z"/><path d="M7 12H4l-1-3M17 12h3l1-3M7 16H4l-1 3M17 16h3l1 3"/></svg>
+                    </span> Mi Beetlo
                 </button>
             </nav>
 
             <div class="sidebar-bottom">
                 <button class="nav-item" data-page="profile">
-                    <span>⚙</span> Mi perfil
+                    <span class="nav-svg">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
+                    </span> Mi perfil
                 </button>
 
                 <div class="sidebar-user">
@@ -99,7 +137,12 @@
                     </button>
 
                     <button class="theme-button" id="theme-toggle" type="button" aria-label="Personalizar tema">
-                        <span>◉</span>
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9"/>
+                            <circle cx="9.5" cy="9.5" r="1.5" fill="currentColor"/>
+                            <circle cx="14.5" cy="9.5" r="1.5" fill="currentColor"/>
+                            <circle cx="9.5" cy="14.5" r="1.5" fill="currentColor"/>
+                        </svg>
                         <span>Tema</span>
                     </button>
 
@@ -113,6 +156,15 @@
             <!-- THEME TOOLBOX (XIAOMI-STYLE VERTICAL SIDE BAR) -->
             <aside class="theme-panel" id="theme-panel" aria-label="Selector de color">
                 <button id="close-themes" type="button" aria-label="Cerrar selector">✕</button>
+
+                <button id="mode-toggle-btn" class="mode-toggle-btn" type="button" aria-label="Cambiar modo oscuro o claro" title="Modo oscuro / claro">
+                    <svg id="mode-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden>
+                        <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                    </svg>
+                    <svg id="mode-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                </button>
 
                 <div class="theme-toolbox-dots">
                     <button class="theme-option" type="button" data-theme="gold" title="Gold" aria-label="Tema Gold">
@@ -315,28 +367,36 @@
                 <div class="stats-grid">
 
                     <article class="stat-card">
-                        <div class="stat-icon">✦</div>
+                        <div class="stat-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11M6.5 17.5h11M4 9v6M20 9v6M7 5v14M17 5v14"/></svg>
+                        </div>
                         <span>Ejercicios</span>
                         <strong id="stat-exercises">0</strong>
                         <small>Registrados hoy</small>
                     </article>
 
                     <article class="stat-card">
-                        <div class="stat-icon">↗</div>
+                        <div class="stat-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c.5 4-2 6.5-2 10a4 4 0 0 0 8 0c0-3.5-2.5-6-2-10"/><path d="M8.5 14.5A3.5 3.5 0 0 0 12 18"/></svg>
+                        </div>
                         <span>Repeticiones</span>
                         <strong id="stat-reps">0</strong>
                         <small>Total de hoy</small>
                     </article>
 
                     <article class="stat-card">
-                        <div class="stat-icon">◷</div>
+                        <div class="stat-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                        </div>
                         <span>Entrenamientos</span>
                         <strong id="stat-workouts">0</strong>
                         <small>Sesiones completadas</small>
                     </article>
 
                     <article class="stat-card">
-                        <div class="stat-icon">★</div>
+                        <div class="stat-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                        </div>
                         <span>Experiencia</span>
                         <strong id="stat-xp">0 XP</strong>
                         <small>Tu evolución</small>
@@ -404,7 +464,21 @@
                     </div>
 
                     <div class="exercise-count-bar">
-                        <span id="exercise-catalog-count">26 ejercicios</span>
+                        <span id="exercise-catalog-count">100 ejercicios</span>
+                    </div>
+
+                    <div class="routine-plan-card" id="routine-plan-card" hidden>
+                        <div class="routine-plan-header">
+                            <div>
+                                <span class="eyebrow" id="routine-plan-eyebrow">RUTINA RECOMENDADA</span>
+                                <h2 id="routine-plan-title">Rutina de Pecho</h2>
+                                <p id="routine-plan-meta">5 ejercicios · ~20 min · Descanso 60s</p>
+                            </div>
+                            <button type="button" class="primary-button compact-button" id="start-routine-btn">
+                                Iniciar ▶
+                            </button>
+                        </div>
+                        <div class="routine-steps-list" id="routine-steps-list"></div>
                     </div>
 
                     <div class="exercise-grid" id="exercise-catalog-grid"></div>
@@ -449,25 +523,33 @@
                 <div class="stats-grid">
 
                     <article class="stat-card">
-                        <div class="stat-icon">↗</div>
+                        <div class="stat-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c.5 4-2 6.5-2 10a4 4 0 0 0 8 0c0-3.5-2.5-6-2-10"/><path d="M8.5 14.5A3.5 3.5 0 0 0 12 18"/></svg>
+                        </div>
                         <span>Total de repeticiones</span>
                         <strong id="total-reps">0</strong>
                     </article>
 
                     <article class="stat-card">
-                        <div class="stat-icon">✦</div>
+                        <div class="stat-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11M6.5 17.5h11M4 9v6M20 9v6M7 5v14M17 5v14"/></svg>
+                        </div>
                         <span>Ejercicios registrados</span>
                         <strong id="total-exercises">0</strong>
                     </article>
 
                     <article class="stat-card">
-                        <div class="stat-icon">◷</div>
+                        <div class="stat-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+                        </div>
                         <span>Días activos</span>
                         <strong id="active-days">0</strong>
                     </article>
 
                     <article class="stat-card">
-                        <div class="stat-icon">★</div>
+                        <div class="stat-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                        </div>
                         <span>Experiencia</span>
                         <strong id="total-xp">0 XP</strong>
                     </article>
@@ -831,31 +913,43 @@
 
     </div>
 
-    <!-- MOBILE NAVIGATION -->
-    <nav class="mobile-navigation">
+    <!-- MOBILE NAVIGATION (IOS LIQUID GLASS DOCK) -->
+    <nav class="mobile-navigation" id="mobile-navigation">
+
+        <div class="nav-glass-indicator" id="nav-glass-indicator" aria-hidden="true"></div>
 
         <button class="mobile-nav-item active" data-page="dashboard">
-            <span>⌂</span>
+            <span class="nav-svg">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
+            </span>
             <small>Inicio</small>
         </button>
 
         <button class="mobile-nav-item" data-page="training">
-            <span>✦</span>
+            <span class="nav-svg">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11M6.5 17.5h11M4 9v6M20 9v6M7 5v14M17 5v14"/></svg>
+            </span>
             <small>Entrenar</small>
         </button>
 
         <button class="mobile-nav-item" data-page="history">
-            <span>▤</span>
+            <span class="nav-svg">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M8 2v4M16 2v4M3 10h18M8 14h4M8 18h7"/></svg>
+            </span>
             <small>Historial</small>
         </button>
 
         <button class="mobile-nav-item" data-page="statistics">
-            <span>◷</span>
+            <span class="nav-svg">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V14M10 20V8M16 20v-9M22 20V4"/></svg>
+            </span>
             <small>Stats</small>
         </button>
 
         <button class="mobile-nav-item" data-page="mascot">
-            <span>♧</span>
+            <span class="nav-svg">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v5M9 9h6l2 4v5a5 5 0 0 1-10 0v-5l2-4z"/><path d="M7 12H4l-1-3M17 12h3l1-3M7 16H4l-1 3M17 16h3l1 3"/></svg>
+            </span>
             <small>Beetlo</small>
         </button>
 
@@ -992,9 +1086,14 @@
                             <input type="number" inputmode="numeric" id="quick-reps" min="1" max="10000" value="12" required>
                         </div>
                     </div>
-                    <button type="submit" class="primary-button full-button">
-                        Completar ejercicio (+10 XP)
-                    </button>
+                    <div class="app-install-actions">
+                        <button type="submit" class="primary-button full-button">
+                            Completar ejercicio (+10 XP)
+                        </button>
+                        <button type="button" class="secondary-button full-button" id="modal-start-rest-btn">
+                            Iniciar descanso 60s en Isla Dinámica
+                        </button>
+                    </div>
                 </form>
             </div>
         </div>

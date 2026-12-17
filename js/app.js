@@ -14,6 +14,7 @@ const STORAGE_KEYS = {
     profile: "beetlo_profile",
     workouts: "beetlo_workouts",
     theme: "beetlo_theme",
+    mode: "beetlo_mode",
     customColor: "beetlo_custom_color",
     xp: "beetlo_xp",
     notifications: "beetlo_notifications",
@@ -170,15 +171,20 @@ function getUniqueSessions(items) {
 document.addEventListener("DOMContentLoaded", () => {
 
     initializeDate();
+    initializeMode();
     initializeTheme();
     initializeNavigation();
     initializeThemePanel();
     initializePWA();
     initializeNotifications();
+    initializeDynamicIsland();
     initializeOnboarding();
     initializeTrainingCatalog();
     initializeHistoryEditModal();
     initializeProfileForm();
+
+    requestAnimationFrame(() => updateMobileNavIndicator(false));
+    window.addEventListener("resize", () => updateMobileNavIndicator(false));
 
     if (profile) {
 
@@ -353,6 +359,7 @@ function navigateTo(page) {
     if (page === "history") renderHistory();
     if (page === "profile") fillProfileForm();
 
+    updateMobileNavIndicator(true);
     document.getElementById("theme-panel").classList.remove("open");
 
     window.scrollTo({
@@ -362,10 +369,71 @@ function navigateTo(page) {
 
 }
 
+let navSlideTimer = null;
+
+function updateMobileNavIndicator(animate = true) {
+
+    const nav = document.getElementById("mobile-navigation");
+    const indicator = document.getElementById("nav-glass-indicator");
+    const activeBtn = nav?.querySelector(".mobile-nav-item.active");
+    if (!nav || !indicator || !activeBtn) return;
+
+    const navRect = nav.getBoundingClientRect();
+    if (navRect.width === 0) return;
+
+    const btnRect = activeBtn.getBoundingClientRect();
+    const x = btnRect.left - navRect.left;
+
+    indicator.style.width = `${btnRect.width}px`;
+    indicator.style.setProperty("--indicator-x", `${x}px`);
+
+    if (animate) {
+        indicator.classList.add("sliding");
+        indicator.style.transform = `translateX(${x}px) scaleX(1.14) scaleY(0.92)`;
+        clearTimeout(navSlideTimer);
+        navSlideTimer = setTimeout(() => {
+            indicator.classList.remove("sliding");
+            indicator.style.transform = `translateX(${x}px) scaleX(1) scaleY(1)`;
+        }, 210);
+    } else {
+        indicator.classList.remove("sliding");
+        indicator.style.transform = `translateX(${x}px)`;
+    }
+}
+
 
 /* =====================================================
    06. THEME SYSTEM
 ===================================================== */
+
+function initializeMode() {
+
+    const savedMode = localStorage.getItem(STORAGE_KEYS.mode) || "dark";
+    applyMode(savedMode, true);
+}
+
+function applyMode(mode, silent = false) {
+
+    const validMode = mode === "light" ? "light" : "dark";
+    document.documentElement.dataset.mode = validMode;
+    localStorage.setItem(STORAGE_KEYS.mode, validMode);
+
+    const sunIcon = document.getElementById("mode-icon-sun");
+    const moonIcon = document.getElementById("mode-icon-moon");
+    if (sunIcon && moonIcon) {
+        sunIcon.hidden = validMode === "light";
+        moonIcon.hidden = validMode === "dark";
+    }
+
+    const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeColorMeta) {
+        themeColorMeta.setAttribute("content", validMode === "light" ? "#F2F4F8" : "#080808");
+    }
+
+    if (!silent) {
+        showToast(validMode === "light" ? "Modo claro activado." : "Modo oscuro activado.");
+    }
+}
 
 function initializeTheme() {
 
@@ -597,6 +665,11 @@ function initializeThemePanel() {
         }
     );
 
+    document.getElementById("mode-toggle-btn")?.addEventListener("click", () => {
+        const current = document.documentElement.dataset.mode === "light" ? "light" : "dark";
+        applyMode(current === "light" ? "dark" : "light");
+    });
+
 }
 
 
@@ -644,6 +717,11 @@ function initializeTrainingCatalog() {
     closeBtn?.addEventListener("click", () => modal?.classList.remove("open"));
     modal?.addEventListener("click", event => {
         if (event.target === modal) modal.classList.remove("open");
+    });
+
+    document.getElementById("modal-start-rest-btn")?.addEventListener("click", () => {
+        startRestTimer(60, activeExercise ? `Descanso · ${activeExercise.name}` : "Descanso activo");
+        modal?.classList.remove("open");
     });
 
     quickForm?.addEventListener("submit", event => {
@@ -710,6 +788,8 @@ function renderExerciseCatalog() {
         countLabel.textContent = `${filtered.length} ${filtered.length === 1 ? "ejercicio" : "ejercicios"}`;
     }
 
+    renderGuidedRoutine(filtered);
+
     if (filtered.length === 0) {
         grid.innerHTML = `
             <div class="empty-state" style="grid-column: 1 / -1;">
@@ -775,6 +855,66 @@ function openExerciseModal(item) {
     modal.classList.add("open");
 }
 
+function renderGuidedRoutine(filteredExercises) {
+
+    const card = document.getElementById("routine-plan-card");
+    const listEl = document.getElementById("routine-steps-list");
+    const titleEl = document.getElementById("routine-plan-title");
+    const metaEl = document.getElementById("routine-plan-meta");
+    const eyebrowEl = document.getElementById("routine-plan-eyebrow");
+    const startBtn = document.getElementById("start-routine-btn");
+
+    if (!card || !listEl || activeCategoryFilter === "all" || filteredExercises.length === 0) {
+        if (card) card.hidden = true;
+        return;
+    }
+
+    const routineExercises = filteredExercises.slice(0, 5);
+    const catLabel = routineExercises[0].categoryLabel;
+    const envLabel = activeEnvFilter === "all" ? "Casa + Gym" : (activeEnvFilter === "gym" ? "Gym" : "Casa");
+    const estMinutes = routineExercises.length * 4;
+
+    if (eyebrowEl) eyebrowEl.textContent = `RUTINA RECOMENDADA · ${envLabel.toUpperCase()}`;
+    if (titleEl) titleEl.textContent = `Rutina de ${catLabel}`;
+    if (metaEl) metaEl.textContent = `${routineExercises.length} ejercicios · ~${estMinutes} min · Descanso 60s`;
+
+    listEl.innerHTML = routineExercises.map((ex, idx) => `
+        <button type="button" class="routine-step-chip" data-routine-id="${escapeHTML(ex.id)}">
+            <span class="routine-step-num">${idx + 1}</span>
+            <div class="routine-step-info">
+                <strong>${escapeHTML(ex.name)}</strong>
+                <small>${escapeHTML(ex.recommended)} · ${escapeHTML(ex.muscles)}</small>
+            </div>
+            <span>→</span>
+        </button>
+    `).join("");
+
+    listEl.querySelectorAll(".routine-step-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const ex = EXERCISE_CATALOG.find(item => item.id === btn.dataset.routineId);
+            if (ex) openExerciseModal(ex);
+        });
+    });
+
+    if (startBtn) {
+        startBtn.onclick = () => {
+            const first = routineExercises[0];
+            if (!first) return;
+            updateDynamicIsland({
+                compactText: `Rutina: ${catLabel}`,
+                compactBadge: `${routineExercises.length} ej.`,
+                eyebrow: `RUTINA ${envLabel.toUpperCase()}`,
+                title: `Rutina de ${catLabel}`,
+                subtitle: `Siguiente: ${first.name} (${first.recommended}).`,
+                expandBrief: true
+            });
+            openExerciseModal(first);
+        };
+    }
+
+    card.hidden = false;
+}
+
 
 /* =====================================================
    08. HISTORY & EDITING
@@ -823,7 +963,9 @@ function createActivityHTML(item, allowEdit = false) {
     return `
         <article class="activity-item">
 
-            <div class="activity-icon">✦</div>
+            <div class="activity-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11M6.5 17.5h11M4 9v6M20 9v6M7 5v14M17 5v14"/></svg>
+            </div>
 
             <div class="activity-details">
 
@@ -871,6 +1013,11 @@ function initializeHistoryEditModal() {
     closeBtn?.addEventListener("click", () => modal?.classList.remove("open"));
     modal?.addEventListener("click", event => {
         if (event.target === modal) modal.classList.remove("open");
+    });
+
+    document.getElementById("modal-start-rest-btn")?.addEventListener("click", () => {
+        startRestTimer(60, activeExercise ? `Descanso · ${activeExercise.name}` : "Descanso activo");
+        modal?.classList.remove("open");
     });
 
     form?.addEventListener("submit", event => {
@@ -1916,4 +2063,164 @@ async function initializeNotifications() {
         checkWebDailyReminder();
         setInterval(checkWebDailyReminder, 30000);
     }
+}
+
+
+/* =====================================================
+   16. DYNAMIC ISLAND & REST TIMER
+===================================================== */
+
+let restTimerInterval = null;
+let restRemainingSeconds = 0;
+
+function initializeDynamicIsland() {
+
+    const island = document.getElementById("dynamic-island");
+    const toggleBtn = document.getElementById("di-toggle-btn");
+    const collapseBtn = document.getElementById("di-collapse-btn");
+
+    toggleBtn?.addEventListener("click", () => {
+        island?.classList.add("expanded");
+    });
+
+    collapseBtn?.addEventListener("click", event => {
+        event.stopPropagation();
+        island?.classList.remove("expanded");
+    });
+
+    document.addEventListener("click", event => {
+        if (island?.classList.contains("expanded") && !island.contains(event.target)) {
+            island.classList.remove("expanded");
+        }
+    });
+
+    document.getElementById("di-rest-60-btn")?.addEventListener("click", () => {
+        startRestTimer(60, "Descanso activo");
+    });
+
+    document.getElementById("di-rest-90-btn")?.addEventListener("click", () => {
+        startRestTimer(90, "Descanso activo");
+    });
+
+    document.getElementById("di-stop-timer-btn")?.addEventListener("click", () => {
+        stopRestTimer();
+    });
+
+    refreshDynamicIslandIdle();
+}
+
+function refreshDynamicIslandIdle() {
+
+    if (restTimerInterval) return;
+
+    const level = Math.floor(totalXP / 100) + 1;
+    updateDynamicIsland({
+        compactText: `BEETLO · Nv ${level}`,
+        compactBadge: `${totalXP} XP`,
+        eyebrow: "ISLA DINÁMICA",
+        title: `Nivel ${level} · ${getLevelName(level)}`,
+        subtitle: "Toca un descanso rápido o abre una rutina guiada para seguir en vivo."
+    });
+}
+
+function updateDynamicIsland({ compactText, compactBadge, eyebrow, title, subtitle, expandBrief = false }) {
+
+    const island = document.getElementById("dynamic-island");
+    if (!island) return;
+
+    if (compactText !== undefined) {
+        const el = document.getElementById("di-compact-text");
+        if (el) el.textContent = compactText;
+    }
+    if (compactBadge !== undefined) {
+        const el = document.getElementById("di-compact-badge");
+        if (el) el.textContent = compactBadge;
+    }
+    if (eyebrow !== undefined) {
+        const el = document.getElementById("di-exp-eyebrow");
+        if (el) el.textContent = eyebrow;
+    }
+    if (title !== undefined) {
+        const el = document.getElementById("di-exp-title");
+        if (el) el.textContent = title;
+    }
+    if (subtitle !== undefined) {
+        const el = document.getElementById("di-exp-subtitle");
+        if (el) el.textContent = subtitle;
+    }
+
+    island.classList.add("morphing");
+    setTimeout(() => island.classList.remove("morphing"), 280);
+
+    if (expandBrief) {
+        island.classList.add("expanded");
+        setTimeout(() => {
+            if (!restTimerInterval) island.classList.remove("expanded");
+        }, 3200);
+    }
+}
+
+function startRestTimer(seconds, label = "Descanso activo") {
+
+    clearInterval(restTimerInterval);
+    restRemainingSeconds = Math.max(1, Number(seconds) || 60);
+
+    const stopBtn = document.getElementById("di-stop-timer-btn");
+    if (stopBtn) stopBtn.hidden = false;
+
+    const nativePlugin = getNativeNotificationsPlugin();
+    if (nativePlugin?.startLiveIsland) {
+        nativePlugin.startLiveIsland({
+            title: label,
+            body: `Descanso en curso (${restRemainingSeconds}s)`,
+            durationSeconds: restRemainingSeconds
+        }).catch(() => {});
+    }
+
+    const tick = () => {
+        const mins = Math.floor(restRemainingSeconds / 60);
+        const secs = String(restRemainingSeconds % 60).padStart(2, "0");
+        const formatted = `${mins}:${secs}`;
+
+        updateDynamicIsland({
+            compactText: label,
+            compactBadge: formatted,
+            eyebrow: "TEMPORIZADOR EN VIVO",
+            title: `${label} · ${formatted}`,
+            subtitle: "Recupera el aliento. La isla dinámica te avisará al terminar."
+        });
+
+        if (restRemainingSeconds <= 0) {
+            clearInterval(restTimerInterval);
+            restTimerInterval = null;
+            if (stopBtn) stopBtn.hidden = true;
+            if (nativePlugin?.stopLiveIsland) {
+                nativePlugin.stopLiveIsland().catch(() => {});
+            }
+            sendAppNotification("¡Descanso terminado!", "Es momento de tu siguiente serie en BEETLO.").catch(() => {});
+            refreshDynamicIslandIdle();
+            return;
+        }
+        restRemainingSeconds -= 1;
+    };
+
+    tick();
+    restTimerInterval = setInterval(tick, 1000);
+}
+
+function stopRestTimer() {
+
+    clearInterval(restTimerInterval);
+    restTimerInterval = null;
+    restRemainingSeconds = 0;
+
+    const stopBtn = document.getElementById("di-stop-timer-btn");
+    if (stopBtn) stopBtn.hidden = true;
+
+    const nativePlugin = getNativeNotificationsPlugin();
+    if (nativePlugin?.stopLiveIsland) {
+        nativePlugin.stopLiveIsland().catch(() => {});
+    }
+
+    refreshDynamicIslandIdle();
 }

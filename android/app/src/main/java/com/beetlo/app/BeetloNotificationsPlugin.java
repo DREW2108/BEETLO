@@ -434,4 +434,23 @@ public class BeetloNotificationsPlugin extends Plugin {
         BeetloNotificationHelper.showNotification(getContext(), title, body, id);
         call.resolve();
     }
+
+    @PluginMethod
+    public void startLiveIsland(PluginCall call) {
+        if (!hasNotificationPermission()) {
+            call.resolve();
+            return;
+        }
+        String title = call.getString("title", "BEETLO · Entrenando");
+        String body = call.getString("body", "Sesión activa");
+        int durationSeconds = call.getInt("durationSeconds", 0);
+        BeetloNotificationHelper.showLiveIsland(getContext(), title, body, durationSeconds);
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void stopLiveIsland(PluginCall call) {
+        BeetloNotificationHelper.stopLiveIsland(getContext());
+        call.resolve();
+    }
 }
